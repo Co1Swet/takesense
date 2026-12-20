@@ -7,6 +7,8 @@ void FineParticleRain::Menu() {
     auto node = tks::UI::RAIITreeNodeEx("细粒度雨");
     if (!node)return;
 
+    tks::UI::Checkbox("启用", this->enable);
+
     this->BaseMenu();
     ImGui::SeparatorText("特殊参数");
     ImGui::Text("测试");
@@ -17,15 +19,15 @@ bool FineParticleRain::Init() {
     this->SubscribeSync("Particle/Clear", [](auto&&...) {
         ins->hParticle = {};
         });
-
     this->SubscribeSync("Particle/Build", [](auto&&...) {
+        if (ins->enable == false)return;
         if (!ResourceSystem::GetInstance().IsResourceReachable(path)) {
             ins->FindModule<ResourceSystem>()->PreCache(path);
         }
         ins->hParticle = ParticleManager::GetInstance().CreateParticleHandle(path, 2, 0ll, 0ll, 0ll, 0);
         });
-
     this->SubscribeSync("Particle/Update", [](auto&&...) {
+        if (ins->enable == false)return;
         ins->UpdateParticle();
         });
 
@@ -40,7 +42,6 @@ void FineParticleRain::UpdateParticle() {
     if (!this->hParticle.Valid())return;
 
     auto pos = this->CS2View->GetView().position;
-
     DirectX::XMFLOAT3& cp0 = pos;
     this->hParticle.Update(0, &cp0, 0);
 

@@ -2,39 +2,11 @@
 
 void WeatherSystem::Menu(tks::UICoordinator* uico) {
     if (!ImGui::CollapsingHeader("天气"))return;
-
-    uico->CallbackCall("UI.Weather"_hash, nullptr);
-
-    tks::UI::Checkbox("雨", this->enable);
-
     if (ImGui::Button("刷新天气粒子")) {
         this->PublishAsync("Weather/Refresh"_hash);
     }
 
-    ImGui::SeparatorText("粒子位置");
-    tks::UI::SliderFloat("位置 X", this->positionX, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("位置 Y", this->positionY, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("位置 Z", this->positionZ, -5000.0f, 5000.0f);
-
-    ImGui::SeparatorText("发射范围");
-    tks::UI::SliderFloat("最小 X", this->boundsMinX, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("最小 Y", this->boundsMinY, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("最小 Z", this->boundsMinZ, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("最大 X", this->boundsMaxX, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("最大 Y", this->boundsMaxY, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("最大 Z", this->boundsMaxZ, -5000.0f, 5000.0f);
-
-    ImGui::SeparatorText("粒子外观与物理");
-    //tks::UI::SliderFloat("发射速率", this->emitRate, 0.0f, 10000.0f);
-    tks::UI::SliderFloat("卷曲强度", this->curlStrength, -1000.0f, 1000.0f);
-    
-    tks::UI::SliderFloat("粒子尺寸", this->size, 0.0f, 10.0f);
-    tks::UI::SliderFloat("不透明度", this->opacity, 0.0f, 1.0f);
-    tks::UI::SliderFloat("发光强度", this->glowIntensity, 0.0f, 10.0f);
-    tks::UI::SliderFloat("发光不透明度", this->glowOpacity, 0.0f, 1.0f);
-    tks::UI::SliderFloat("重力 Z", this->gravityZ, -5000.0f, 5000.0f);
-    tks::UI::SliderFloat("静止判定速度", this->cullSpeed, 0.0f, 100.0f);
-    tks::UI::SliderFloat("静止后存活时间", this->cullTime, 0.0f, 60.0f);
+    uico->CallbackCall("UI.Weather"_hash, nullptr);
 }
 
 bool WeatherSystem::Init() {
