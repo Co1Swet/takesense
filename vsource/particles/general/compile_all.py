@@ -20,6 +20,7 @@ DEFAULT_ADDON = "snowtest"          # content/csgo_addons/<addon> 与 game/csgo_
 VSOURCE_NAME = "vsource"            # 向上识别的节点名（大小写不敏感）
 KEEP_COPIES = True                  # 是否保留拷到约束目录的源，便于排查
 VERBOSE = False                     # 给编译器加 -v
+OUTPUT_DIR = Path("u8测试") / "bin" / "TakeSense" / "cs2" / "particles" / "general"  # 相对仓库根目录的最终产物目录
 
 
 def find_vsource(here: Path) -> Path:
@@ -48,10 +49,12 @@ def main() -> None:
         sys.exit(f"[ERROR] target 必须在 content 树下: {target}")
 
     vsource = find_vsource(here)
+    output_dir = vsource.parent / OUTPUT_DIR
     rel = here.relative_to(vsource)
     content_dir = target / rel
     game_dir = game_root / mod / rel
     content_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     files = sorted(here.glob("*.vpcf"))
     if not files:
@@ -63,7 +66,7 @@ def main() -> None:
     print("编译器     :", rc)
     print("约束目录   :", content_dir)
     print("游戏侧产出 :", game_dir)
-    print("最终吐出   :", here)
+    print("最终吐出   :", output_dir)
     print(f"待编译     : {len(files)} 个\n")
 
     args = [str(rc), "-i", None, "-f", "-nop4"]
@@ -89,7 +92,7 @@ def main() -> None:
             fail += 1
             continue
 
-        dst = here / prod.name
+        dst = output_dir / prod.name
         shutil.copyfile(prod, dst)
         print(f"    -> {dst}\n", flush=True)
         ok += 1

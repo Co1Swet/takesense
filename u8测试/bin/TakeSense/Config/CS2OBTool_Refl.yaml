@@ -8,7 +8,7 @@ MessageManager.showWindow: false
 UICoordinator.showWindow: false
 UISystem.showWindow: false
 UISystem.rendEnable: false
-UISystem.ifDrawMid: true
+UISystem.ifDrawMid: false
 TaskSystem.showWindow: false
 Logger.showWindow: false
 Debugger.showWindow: false
@@ -99,7 +99,7 @@ TeamIDColorController.showWindow: false
 TeamIDRenderController.showWindow: false
 TeamIDRenderController.hideEnemyTeamID: true
 WeatherSystem.showWindow: false
-WeatherSystem.enable: true
+WeatherSystem.enable: false
 WeatherSystem.positionX: 0
 WeatherSystem.positionY: 0
 WeatherSystem.positionZ: 0
@@ -109,7 +109,6 @@ WeatherSystem.boundsMinZ: 1000
 WeatherSystem.boundsMaxX: 2500
 WeatherSystem.boundsMaxY: 2500
 WeatherSystem.boundsMaxZ: 1500
-WeatherSystem.emitRate: 500
 WeatherSystem.curlStrength: 0
 WeatherSystem.colorR: 1
 WeatherSystem.colorG: 1
@@ -123,6 +122,16 @@ WeatherSystem.cullSpeed: 12
 WeatherSystem.cullTime: 3
 WeatherSystem.visibilityGate: 1
 PPOGTransform.showWindow: false
+FineParticleRain.showWindow: false
+FineParticleRain.radius: 187.733
+FineParticleRain.emitRate: 415000
+FineParticleRain.radiusScale: 1
+FineParticleRain.alphaScale: 1
+FineParticleRain.selfIllumIntensity: 1
+FineParticleRain.glowAlphaScale: 1
+FineParticleRain.colorR: 0
+FineParticleRain.colorG: 1
+FineParticleRain.colorB: 0
 DeathMsgController.showWindow: false
 DeathMsgController.fLifeTimeOverride: 5
 DeathMsgController.bOverrideLifeTime: false
@@ -165,6 +174,7 @@ HookHealthAmmoCenter.show_Hud_HA__stroke: true
 RewardFix.showWindow: false
 RewardFix.enable: true
 DeathFix.showWindow: false
+DeathFix.showDeathPanel: true
 ThrowableTextFix.showWindow: false
 ThrowableTextFix.enable: true
 KeyboardOverlay.showWindow: false

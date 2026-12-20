@@ -12,6 +12,7 @@
 #include "WorldDraw/WorldDraw.hpp"
 #include "WeatherSystem/WeatherSystem.hpp"
 #include "WeatherSystem/PPOGTransform/PPOGTransform.hpp"
+#include "WeatherSystem/FineParticleRain/FineParticleRain.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -28,8 +29,10 @@ tks::Framework::ModuleManager& CreateCS2VisualModules(tks::Framework::ModuleMana
         | CreateModule<SmokeController>
         | CreateModule<TeamIDColorController>
         | CreateModule<TeamIDRenderController>
+
         | CreateModule<WeatherSystem>
         | CreateModule<PPOGTransform>
+        | CreateModule<FineParticleRain>
         //| CreateModule<WorldDraw>
         ;
 
