@@ -95,3 +95,16 @@ bool tks::UI::SmartButton::Next(const std::string& label, const ImVec2& size) {
     ++this->counter;
     return ImGui::Button(std::format("{}##{}{}", label, this->counter, this->id).c_str(), size);
 }
+
+tks::UI::RAIITreeNodeEx::RAIITreeNodeEx(const char* label, ImGuiTreeNodeFlags flags) {
+    this->expanded = ImGui::TreeNodeEx(label, flags);
+}
+tks::UI::RAIITreeNodeEx::~RAIITreeNodeEx() {
+    if (this->expanded) {
+        ImGui::TreePop();
+        this->expanded = false;
+    }
+}
+tks::UI::RAIITreeNodeEx::operator bool()const {
+    return this->expanded;
+}
