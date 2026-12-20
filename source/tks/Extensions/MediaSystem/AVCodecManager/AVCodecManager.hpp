@@ -21,7 +21,7 @@ namespace tks {
 class AVCodecManager final :public MediaModule<AVCodecManager> {
     std::vector<tks::IVEncoder*> encoders{};
     TKSRelfStr(currentEncoderName, "H264Nvenc");
-    TKSRelfStr(encoderFallbackModuleNames, R"(["H264Nvenc","H264Mf","OpenH264Encoder"])");
+    TKSRelfStr(encoderFallbackModuleNames, R"(["H264Nvenc","OpenH264Encoder","H264Mf"])");
     std::string selectionStatus;
 
     void Menu();
