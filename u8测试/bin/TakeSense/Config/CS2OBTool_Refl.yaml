@@ -261,7 +261,7 @@ H264Mf.quality: -1
 H264Mf.hw_encoding: true
 AVCodecManager.showWindow: false
 AVCodecManager.currentEncoderName: H264Nvenc
-AVCodecManager.encoderFallbackModuleNames: "[\"H264Nvenc\",\"H264Mf\",\"OpenH264Encoder\"]"
+AVCodecManager.encoderFallbackModuleNames: "[\"H264Nvenc\",\"OpenH264Encoder\",\"H264Mf\"]"
 AudioCapturer.showWindow: false
 AEncodeHelper.showWindow: false
 AEncodeHelper.bitRate: 320000
