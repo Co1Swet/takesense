@@ -40,18 +40,23 @@ class HookDamageReport final :public CSModule<HookDamageReport> {
     DamageRecorder* pDamageRecorder = nullptr;
     // 由于player_hurt在Check_m_nSendUpdate之后才会触发，通过这个标记来判断是否需要刷新，然后在下一次主循环刷新
     bool needUpdate = false;
-    std::unique_ptr<tks::Hook> hkPos_Check_m_nSendUpdate = nullptr;
-    std::unique_ptr<tks::Hook> hkPos_GettedController = nullptr;
-    std::unique_ptr<tks::Hook> hkFunc_UpdateDamageReport = nullptr;
+   
     using UpdateDamageReport_t = uint64_t(*)(uint64_t);
     UpdateDamageReport_t pFunc_UpdateDamageReport = nullptr;
+    std::unique_ptr<tks::Hook> hkPos_GettedController = nullptr;
+    tks::Hook::Then OnPos_GettedController(tks::Hook* hk, RegContext* ctx);
+    std::unique_ptr<tks::Hook> hkFunc_UpdateDamageReport = nullptr;
+    tks::Hook::Then OnUpdateDamageReport(tks::Hook* hk, RegContext* ctx);
+
     using DispatchClearAllPostRoundDamageReportPanels_t = void(*)(uint64_t);
-    DispatchClearAllPostRoundDamageReportPanels_t pFunc_DispatchClearAllPostRoundDamageReportPanels = nullptr;
+    DispatchClearAllPostRoundDamageReportPanels_t pRawDispatchClearAllPostRoundDamageReportPanels = nullptr;
+    std::unique_ptr<tks::Hook> hkFunc_DispatchClearAllPostRoundDamageReportPanels = nullptr;
 
     TKSRelfBool(enable, true);
 
     void Menu();
     bool Init()override;
+    void OnMainLoop();
     void RefreshPool(CS2::CCSPlayerController* pObservedController, CS2::CBaseHandle hObserved);
     void UpdateDamageReport();
     void ClearDamageReport();

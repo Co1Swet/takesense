@@ -92,7 +92,9 @@ tks::Hook::Then ThrowableVoiceFix::OnMsg(RegContext* ctx) {
         else return tks::Hook::Then::Continue;
     }
 
-    std::string_view name = pSoundOpSystem->ParseSoundEventNameFromHash(hash);
+    auto pName = pSoundOpSystem->ParseSoundEventNameFromHash(hash);
+    if (!pName)return tks::Hook::Then::Continue;
+    std::string_view name = pName;
     if (name.find("molotov") != std::string_view::npos ||
         name.find("incendiary") != std::string_view::npos ||
         name.find("smoke") != std::string_view::npos ||

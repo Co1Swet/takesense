@@ -75,7 +75,6 @@ namespace CS2::Signatures {
             inline constexpr tks::Memory::Pattern Pos_UpdatePanoramaFullInfoVisible("FF 90 ?? ?? 00 00 E8 ?? ?? ?? ?? 48 8B 5E ?? 48 8B C8");
         }
         namespace DamageReport {
-            inline constexpr tks::Memory::Pattern Pos_Check_m_nSendUpdate("41 8B 00 39 41 40 74 3A 89 41 40 48 8B 05 ?? ?? ?? ?? 48 85 C0");
             inline constexpr tks::Memory::Pattern Pos_GettedController("4C 8B E8 48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 88 ?? ?? ?? ?? 80 E9 02");
             inline constexpr tks::Memory::Pattern Func_UpdateDamageReport("41 56 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 4C 8B F1 80 78");
             inline constexpr tks::Memory::Pattern Pos_Call_DispatchClearAllPostRoundDamageReportPanels("E8 ?? ?? ?? ?? 48 8B 6C 24 30 48 8B 5C 24 60 48 83 C4 38");

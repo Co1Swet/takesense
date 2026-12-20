@@ -7,28 +7,34 @@
 
 enum class CS2GameEventID :int {
     player_hurt = 16,
+    round_end = 48,
+    round_freeze_end = 51,
     player_death = 53,
     player_footstep = 54,
     weapon_fire = 160,
     player_blind = 203
 };
 
-consteval uint64_t ParseGameEventPre(const CS2GameEventID& event) {
+uint64_t ParseGameEventPre(const CS2GameEventID& event) {
     switch (event) {
     case CS2GameEventID::player_hurt:return "Hook/FireEventClientSide/player_hurt/Pre"_hash;
     case CS2GameEventID::player_death:return "Hook/FireEventClientSide/player_death/Pre"_hash;
     case CS2GameEventID::player_footstep:return "Hook/FireEventClientSide/player_footstep/Pre"_hash;
     case CS2GameEventID::weapon_fire:return "Hook/FireEventClientSide/weapon_fire/Pre"_hash;
     case CS2GameEventID::player_blind:return "Hook/FireEventClientSide/player_blind/Pre"_hash;
+    default:return 0;
     }
 }
-consteval uint64_t ParseGameEventPost(const CS2GameEventID& event) {
+uint64_t ParseGameEventPost(const CS2GameEventID& event) {
     switch (event) {
     case CS2GameEventID::player_hurt:return "Hook/FireEventClientSide/player_hurt/Post"_hash;
+    case CS2GameEventID::round_end:return "Hook/FireEventClientSide/round_end/Post"_hash;
+    case CS2GameEventID::round_freeze_end:return "Hook/FireEventClientSide/round_freeze_end/Post"_hash;
     case CS2GameEventID::player_death:return "Hook/FireEventClientSide/player_death/Post"_hash;
     case CS2GameEventID::player_footstep:return "Hook/FireEventClientSide/player_footstep/Post"_hash;
     case CS2GameEventID::weapon_fire:return "Hook/FireEventClientSide/weapon_fire/Post"_hash;
     case CS2GameEventID::player_blind:return "Hook/FireEventClientSide/player_blind/Post"_hash;
+    default:return 0;
     }
 }
 
@@ -52,21 +58,17 @@ bool HookGameEvents::Init() {
     return true;
 }
 tks::Hook::Then HookGameEvents::OnPre(CS2::CGameEvent* event) {
+    auto id = event->GetID();
 #ifdef _DEBUG
     auto name = event->GetEventName();
-    if (std::string_view(name) == "grenade_thrown") {
+    if (std::string_view(name) == "round_end") {
         int x = 0;
         ++x;
     }
 #endif
-    auto id = event->GetID();
-    uint64_t hash;
-    switch (static_cast<CS2GameEventID>(id)) {
-    case CS2GameEventID::player_hurt:hash = ParseGameEventPre(CS2GameEventID::player_hurt);break;
-    case CS2GameEventID::player_death:hash = ParseGameEventPre(CS2GameEventID::player_death);break;
-    case CS2GameEventID::weapon_fire:hash = ParseGameEventPre(CS2GameEventID::weapon_fire);break;
-    default: return tks::Hook::Then::Continue;
-    }
+    uint64_t hash = ParseGameEventPre(static_cast<CS2GameEventID>(id));
+    if (hash == 0)return tks::Hook::Then::Continue;
+
     tks::Message msg(hash);
     auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
     pEvent = event;
@@ -76,12 +78,9 @@ tks::Hook::Then HookGameEvents::OnPre(CS2::CGameEvent* event) {
 }
 tks::Hook::Then HookGameEvents::OnPost(CS2::CGameEvent* event) {
     auto id = event->GetID();
-    uint64_t hash;
-    switch (static_cast<CS2GameEventID>(id)) {
-    case CS2GameEventID::player_hurt:hash = ParseGameEventPost(CS2GameEventID::player_hurt);break;
-    case CS2GameEventID::player_death:hash = ParseGameEventPost(CS2GameEventID::player_death);break;
-    default: return tks::Hook::Then::Continue;
-    }
+    uint64_t hash = ParseGameEventPost(static_cast<CS2GameEventID>(id));
+    if (hash == 0)return tks::Hook::Then::Continue;
+
     tks::Message msg(hash);
     auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
     pEvent = event;
