@@ -8,20 +8,27 @@ class CSConMixin {
 protected:
     template<tks::FixedString name>
     auto ConvarSliderInt(const std::string& UIName, const int& min, const int& max) {
-        static auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<int>();
-        return ImGui::SliderInt(UIName.c_str(), pVar, min, max);
+        static const auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<int>();
+        auto value = *pVar;
+        auto change = ImGui::SliderInt(UIName.c_str(), &value, min, max);
+        if (change) This()->AsyncCommandNoReport(std::format("{} {}", name.view(), value));
+        return change;
     }
-
     template<tks::FixedString name>
     auto ConvarSliderFloat(const std::string& UIName, const float& min, const float& max) {
-        static auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<float>();
-        return ImGui::SliderFloat(UIName.c_str(), pVar, min, max);
+        static const auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<float>();
+        auto value = *pVar;
+        auto change = ImGui::SliderFloat(UIName.c_str(), &value, min, max);
+        if (change) This()->AsyncCommandNoReport(std::format("{} {}", name.view(), value));
+        return change;
     }
-
     template<tks::FixedString name>
     auto ConvarCheckbox(const std::string& UIName) {
-        static auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<bool>();
-        return ImGui::Checkbox(UIName.c_str(), pVar);
+        static const auto* pVar = This()->CS2Con->GetCVarByName(name)->template GetPtr<bool>();
+        auto value = *pVar;
+        auto change = ImGui::Checkbox(UIName.c_str(), &value);
+        if (change) This()->AsyncCommandNoReport(std::format("{} {:d}", name.view(), value));
+        return change;
     }
 
     void AsyncCommand(std::string&& cmd)const {
