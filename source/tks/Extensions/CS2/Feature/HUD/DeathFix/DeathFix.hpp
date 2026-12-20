@@ -4,6 +4,8 @@
 #include <Support/ClientPanorama/ClientPanorama.hpp>
 
 class DeathFix final :public CSModule<DeathFix> {
+    TKSRelfBool(showDeathPanel, true);
+
     std::optional<int> needShowAndTick = std::nullopt;
     bool gameWantHideDeathPanel = false;
     ClientPanorama* pClientPanorama = nullptr;
@@ -18,6 +20,7 @@ class DeathFix final :public CSModule<DeathFix> {
     std::unique_ptr<tks::Hook> hkDeathPanel_Hide_t = nullptr;
 
     bool Init()override;
+    void Menu();
 
     tks::Hook::Then OnPos_DeathPostProcess_GetPlayerPawn(RegContext* ctx);
     tks::Hook::Then OnPos_FillInfo_GetPlayerPawn(RegContext* ctx);

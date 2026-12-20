@@ -2,6 +2,10 @@
 #include <Support/TimeController/TimeController.hpp>
 #include <Mirror/CS2Hash/CS2Hash.hpp>
 
+void DeathFix::Menu() {
+    tks::UI::Checkbox("显示死亡提示面板", this->showDeathPanel);
+}
+
 bool DeathFix::Init() {
     this->pClientPanorama = this->FindModule<ClientPanorama>();
 
@@ -49,6 +53,10 @@ bool DeathFix::Init() {
         });
     this->SubscribeSync("Hook/ClearForSee", [](auto&&...) {
         ins->gameWantHideDeathPanel = true;
+        });
+
+    this->UIRegisterCallback("UI.HUD.Down", [](auto&&...) {
+        ins->Menu();
         });
 
     return true;
@@ -123,6 +131,11 @@ void DeathFix::OnMainLoop() {
         };
 
     if (checkHide())return;
+    
+    if (this->showDeathPanel.load() == false) {
+        this->needShowAndTick = std::nullopt;
+        return;
+    }
 
     if (!this->needShowAndTick)return;
     if (std::abs(this->CS2Time->GetDemoTick() - this->needShowAndTick.value()) > 3) {
@@ -134,6 +147,7 @@ void DeathFix::OnMainLoop() {
         this->needShowAndTick = std::nullopt;
         return;
     }
+    
     auto pDeathPanel = this->pClientPanorama->FindHudElement("CCSGO_HudDeathPanel");
     if (!pDeathPanel)return;
     this->pDeathPanel_Show(pDeathPanel - 32);
