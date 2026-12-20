@@ -11,9 +11,9 @@ namespace tks {
         std::string kError{};
         std::deque<std::string> debugMsg{};
 
-        TKSRelfInt(maxMsgCount, 1000);
-        TKSRelfBool(showWhenError, true);
-        TKSRelfBool(autoScroll, true);
+        TKSReflInt(maxMsgCount, 1000);
+        TKSReflBool(showWhenError, true);
+        TKSReflBool(autoScroll, true);
         
         std::atomic<bool> needAutoScroll = false;
 

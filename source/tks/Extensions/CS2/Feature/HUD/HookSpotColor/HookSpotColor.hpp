@@ -6,8 +6,8 @@ class HookSpotColor :public CSModule<HookSpotColor> {
     std::unique_ptr<tks::Hook>hkPos_CmpToSetTColor = nullptr;
     std::unique_ptr<tks::Hook>hkPos_CmpToSetCTColor = nullptr;
 
-    TKSRelfBool(TColorMulti, true);
-    TKSRelfBool(CTColorMulti, true);
+    TKSReflBool(TColorMulti, true);
+    TKSReflBool(CTColorMulti, true);
 
     void Menu();
     bool Init()override;

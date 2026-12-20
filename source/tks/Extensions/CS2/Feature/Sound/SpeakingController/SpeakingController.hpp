@@ -11,9 +11,9 @@ class SpeakingController :public CSModule<SpeakingController> {
 
     std::unordered_map<Steam64UID, bool>checkList{};
 
-    TKSRelfBool(listMode, false);
-    TKSRelfBool(autoActiveTeamVoice, false);
-    TKSRelfBool(onlyCurOBingSameTeam, false);
+    TKSReflBool(listMode, false);
+    TKSReflBool(autoActiveTeamVoice, false);
+    TKSReflBool(onlyCurOBingSameTeam, false);
 
     void OnItPlayer(int index, CS2::CCSPlayerController* controller, CS2::C_CSPlayerPawn* pawn);
     bool CheckState(int index, CS2::CCSPlayerController* controller, CS2::C_CSPlayerPawn* pawn)const;

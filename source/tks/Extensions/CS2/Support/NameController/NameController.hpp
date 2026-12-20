@@ -4,7 +4,7 @@
 class NameController final :public CSModule<NameController> {
     std::array<char[128], 64>nameReplace{};
     std::map<uint64_t, int>nameReplaceInfo{};
-    TKSRelfBool(noClantag, false);
+    TKSReflBool(noClantag, false);
 
     std::unique_ptr<tks::Hook>hkGetDecoratedPlayerName = nullptr;
     std::unique_ptr<tks::Hook>hkGetPlayerName = nullptr;

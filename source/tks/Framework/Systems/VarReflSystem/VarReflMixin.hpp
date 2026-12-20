@@ -168,22 +168,22 @@ namespace tks {
     };
 }
 
-#define TKSRelfInt(name, defaultValue) \
+#define TKSReflInt(name, defaultValue) \
     std::atomic<int> name{defaultValue}; \
-    tks::RegisterVar<#name> _TKSRelf_##name##_register{this, &this->name};
+    tks::RegisterVar<#name> _TKSRefl_##name##_register{this, &this->name};
 
-#define TKSRelfBool(name, defaultValue) \
+#define TKSReflBool(name, defaultValue) \
     std::atomic<bool> name{defaultValue}; \
-    tks::RegisterVar<#name> _TKSRelf_##name##_register{this, &this->name};
+    tks::RegisterVar<#name> _TKSRefl_##name##_register{this, &this->name};
 
-#define TKSRelfFloat(name, defaultValue) \
+#define TKSReflFloat(name, defaultValue) \
     std::atomic<float> name{defaultValue}; \
-    tks::RegisterVar<#name> _TKSRelf_##name##_register{this, &this->name};
+    tks::RegisterVar<#name> _TKSRefl_##name##_register{this, &this->name};
 
-#define TKSRelfEnum(name, defaultValue) \
+#define TKSReflEnum(name, defaultValue) \
     std::atomic<decltype(defaultValue)> name{defaultValue}; \
-    tks::RegisterVar<#name> _TKSRelf_##name##_register{this, &this->name};
+    tks::RegisterVar<#name> _TKSRefl_##name##_register{this, &this->name};
 
-#define TKSRelfStr(name, defaultValue) \
+#define TKSReflStr(name, defaultValue) \
     std::atomic<std::shared_ptr<std::string>> name{std::make_shared<std::string>(defaultValue)}; \
-    tks::RegisterVar<#name> _TKSRelf_##name##_register{this, &this->name};
+    tks::RegisterVar<#name> _TKSRefl_##name##_register{this, &this->name};

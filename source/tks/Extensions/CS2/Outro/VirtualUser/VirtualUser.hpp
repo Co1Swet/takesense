@@ -2,7 +2,7 @@
 #include <Intro/Intros.hpp>
 
 class VirtualUser final :public CSModule<VirtualUser> {
-    TKSRelfBool(enabled, true);
+    TKSReflBool(enabled, true);
 
     bool Init()override;
     void Main();

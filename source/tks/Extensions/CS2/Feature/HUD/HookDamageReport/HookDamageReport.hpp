@@ -52,7 +52,7 @@ class HookDamageReport final :public CSModule<HookDamageReport> {
     DispatchClearAllPostRoundDamageReportPanels_t pRawDispatchClearAllPostRoundDamageReportPanels = nullptr;
     std::unique_ptr<tks::Hook> hkFunc_DispatchClearAllPostRoundDamageReportPanels = nullptr;
 
-    TKSRelfBool(enable, true);
+    TKSReflBool(enable, true);
 
     void Menu();
     bool Init()override;

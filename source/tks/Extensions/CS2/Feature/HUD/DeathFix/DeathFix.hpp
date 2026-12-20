@@ -4,7 +4,7 @@
 #include <Support/ClientPanorama/ClientPanorama.hpp>
 
 class DeathFix final :public CSModule<DeathFix> {
-    TKSRelfBool(showDeathPanel, true);
+    TKSReflBool(showDeathPanel, true);
 
     std::optional<int> needShowAndTick = std::nullopt;
     bool gameWantHideDeathPanel = false;

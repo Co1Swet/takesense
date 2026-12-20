@@ -6,8 +6,8 @@ class HookSpotVisible :public CSModule<HookSpotVisible> {
     std::unique_ptr<tks::Hook> hkPos_Spot_CmpToSetShow = nullptr;
     std::unique_ptr<tks::Hook> hkPos_SetAllVisible = nullptr;
 
-    TKSRelfBool(forceTeammateDraw, true);
-    TKSRelfBool(noAllVisible, true);
+    TKSReflBool(forceTeammateDraw, true);
+    TKSReflBool(noAllVisible, true);
 
     void Menu();
     bool Init()override;

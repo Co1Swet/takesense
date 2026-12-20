@@ -6,7 +6,7 @@ class ThrowableTextFix final :public CSModule<ThrowableTextFix> {
     using EmitRadioMsgParams_t = void(*)(void*, void*);
     EmitRadioMsgParams_t pEmitRadioMsgParams = nullptr;
 
-    TKSRelfBool(enable, true);
+    TKSReflBool(enable, true);
 
     void Menu();
     bool Init()override;

@@ -8,16 +8,16 @@ class DeathMsgController final :public CSModule<DeathMsgController> {
     std::unique_ptr<tks::Hook> hkHudDeathNotice_HandlePlayerDeath = nullptr;
     HudDeathNotice_HandlePlayerDeath_t pRawHudDeathNotice_HandlePlayerDeath = nullptr;
 
-    TKSRelfFloat(fLifeTimeOverride, -1.0f);
-    TKSRelfBool(bOverrideLifeTime, false);
-    TKSRelfFloat(fLifeTimeModOverride, -1.0f);
-    TKSRelfBool(bOverrideLifeTimeMod, false);
+    TKSReflFloat(fLifeTimeOverride, -1.0f);
+    TKSReflBool(bOverrideLifeTime, false);
+    TKSReflFloat(fLifeTimeModOverride, -1.0f);
+    TKSReflBool(bOverrideLifeTimeMod, false);
 
     // ---------- 击杀信息过滤（白名单） ----------
-    TKSRelfBool(bFilterEnabled, false);
-    TKSRelfBool(bMatchAttacker, true);
-    TKSRelfBool(bMatchVictim, false);
-    TKSRelfBool(bMatchAssister, false);
+    TKSReflBool(bFilterEnabled, false);
+    TKSReflBool(bMatchAttacker, true);
+    TKSReflBool(bMatchVictim, false);
+    TKSReflBool(bMatchAssister, false);
     std::unordered_set<Steam64UID> whitelist;
     
     void Menu();

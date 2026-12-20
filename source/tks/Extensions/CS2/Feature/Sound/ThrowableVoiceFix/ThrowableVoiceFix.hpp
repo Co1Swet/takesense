@@ -11,8 +11,8 @@ class ThrowableVoiceFix final :public CSModule<ThrowableVoiceFix> {
 
     std::unique_ptr<tks::Hook> hkPos_OnCMsgSosStartSoundEvent_AcquiredLock = nullptr;
 
-    TKSRelfBool(enable, true);
-    TKSRelfBool(hideRaw, true);
+    TKSReflBool(enable, true);
+    TKSReflBool(hideRaw, true);
 
     void Menu();
     bool Init()override;

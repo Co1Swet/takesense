@@ -55,7 +55,7 @@ class RewardFix final :public CSModule<RewardFix> {
     using Func_EmitChatMsgParams_t = void(*)(void* pHudChatDelegate, CS2::Msg::ChatMsg* a2);
     Func_EmitChatMsgParams_t pFunc_EmitChatMsgParams = nullptr;
 
-    TKSRelfBool(enable, true);
+    TKSReflBool(enable, true);
 
     void Menu();
     bool Init()override;

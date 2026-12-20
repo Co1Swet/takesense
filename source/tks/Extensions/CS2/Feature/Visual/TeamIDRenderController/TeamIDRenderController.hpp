@@ -3,7 +3,7 @@
 
 class TeamIDRenderController final : public CSModule<TeamIDRenderController> {
     std::unique_ptr<tks::Hook> hkPosTeamID_CmpForHide = nullptr;
-    TKSRelfBool(hideEnemyTeamID, true);
+    TKSReflBool(hideEnemyTeamID, true);
     tks::Hook::Then HandleForShowTeamID(CS2::C_CSPlayerPawn* pCSPlayerPawn);
 
     void Menu();

@@ -4,21 +4,21 @@
 
 class OpenH264Encoder final : public tks::Module<OpenH264Encoder>, public VEncoderMixin<OpenH264Encoder> {
     // 基础编码特性
-    TKSRelfStr(profile, "");
+    TKSReflStr(profile, "");
     StringCombo profileCombo{ { "constrained_baseline", "main", "high" } };
-    TKSRelfStr(coder, "");
+    TKSReflStr(coder, "");
     StringCombo coderCombo{ { "cavlc", "cabac" } };
-    TKSRelfStr(loopfilter, "");
+    TKSReflStr(loopfilter, "");
     StringCombo loopfilterCombo{ { "0", "1" } };
 
     // 码率控制
-    TKSRelfStr(rc_mode, "");
+    TKSReflStr(rc_mode, "");
     StringCombo rc_modeCombo{ { "off", "quality", "bitrate", "buffer", "timestamp" } };
-    TKSRelfStr(allow_skip_frames, "");
+    TKSReflStr(allow_skip_frames, "");
     StringCombo allow_skip_framesCombo{ { "0", "1" } };
 
     // 切片 / 打包
-    TKSRelfInt(max_nal_size, 0);
+    TKSReflInt(max_nal_size, 0);
 
     av::Codec codec{};
 

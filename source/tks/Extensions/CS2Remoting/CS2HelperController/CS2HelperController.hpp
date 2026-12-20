@@ -8,7 +8,7 @@ class CS2HelperController final :public tks::Module<CS2HelperController> {
     fs::path dirTools;
     fs::path dirFFmpeg;
     std::vector<std::string> ffmpegsDll{};
-    TKSRelfBool(injectReshade, true);
+    TKSReflBool(injectReshade, true);
     bool Init()override;
     void DoInject(PROCESS_INFORMATION& pi, const fs::path& dllPath);
 public:

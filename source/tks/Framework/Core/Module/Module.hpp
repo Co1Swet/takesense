@@ -21,7 +21,7 @@ namespace tks {
         public UIMixin<T>, public PathMixin<T>, public InputMixin<T>,
         public GlobalVarMixin<T>, public ShortcutMixin<T>, public VarReflMixin<T> {
     protected:
-        mutable TKSRelfBool(showWindow, false);
+        mutable TKSReflBool(showWindow, false);
         inline static constinit GlobalModuleStorage<T>::Accessor ins{};
     private:
         static consteval std::string_view ParseLeafName() {
