@@ -1,0 +1,49 @@
+#include "SnowEffect.hpp"
+#include <Intro/HookView/HookView.hpp>
+
+static auto path = "particles/general/snow_effect.vpcf";
+
+void SnowEffect::Menu() {
+    auto node = tks::UI::RAIITreeNodeEx("降雪");
+    if (!node)return;
+
+    tks::UI::Checkbox("启用", this->enable);
+
+    this->BaseMenu();
+    // ImGui::SeparatorText("特殊参数");
+    // ImGui::Text("测试");
+}
+
+bool SnowEffect::Init() {
+
+    this->SubscribeSync("Particle/Clear", [](auto&&...) {
+        ins->hParticle = {};
+        });
+    this->SubscribeSync("Particle/Build", [](auto&&...) {
+        if (ins->enable == false)return;
+        if (!ResourceSystem::GetInstance().IsResourceReachable(path)) {
+            ins->FindModule<ResourceSystem>()->PreCache(path);
+        }
+        ins->hParticle = ParticleManager::GetInstance().CreateParticleHandle(path, 2, 0ll, 0ll, 0ll, 0);
+        });
+    this->SubscribeSync("Particle/Update", [](auto&&...) {
+        if (ins->enable == false)return;
+        ins->UpdateParticle();
+        });
+
+    this->UIRegisterCallback("UI.Weather", [](auto&&...) {
+        ins->Menu();
+        });
+
+    return true;
+}
+
+void SnowEffect::UpdateParticle() {
+    if (!this->hParticle.Valid())return;
+
+    auto pos = this->CS2View->GetView().position;
+    DirectX::XMFLOAT3& cp0 = pos;
+    this->hParticle.Update(0, &cp0, 0);
+
+    this->BaseUpdate();
+}

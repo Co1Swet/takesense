@@ -10,8 +10,8 @@ void StreakRain::Menu() {
     tks::UI::Checkbox("启用", this->enable);
 
     this->BaseMenu();
-    ImGui::SeparatorText("特殊参数");
-    ImGui::Text("测试");
+    // ImGui::SeparatorText("特殊参数");
+    // ImGui::Text("测试");
 }
 
 bool StreakRain::Init() {

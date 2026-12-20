@@ -18,9 +18,9 @@ protected:
     ParticleManager::HandleParticle hParticle{};
 
     // CP10 球型半径 [u]
-    TKSReflFloat(radius, 300.0f);
+    TKSReflFloat(radius, 350.0f);
     // CP11 发射率 [个/s]
-    TKSReflFloat(emitRate, 5000.0f);
+    TKSReflFloat(emitRate, 2500.0f);
     // CP12 尺寸倍率 [×]
     TKSReflFloat(radiusScale, 1.0f);
 

@@ -14,6 +14,7 @@
 #include "WeatherSystem/PPOGTransform/PPOGTransform.hpp"
 #include "WeatherSystem/FineParticleRain/FineParticleRain.hpp"
 #include "WeatherSystem/StreakRain/StreakRain.hpp"
+#include "WeatherSystem/SnowEffect/SnowEffect.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -35,6 +36,7 @@ tks::Framework::ModuleManager& CreateCS2VisualModules(tks::Framework::ModuleMana
         | CreateModule<PPOGTransform>
         | CreateModule<FineParticleRain>
         | CreateModule<StreakRain>
+        | CreateModule<SnowEffect>
         //| CreateModule<WorldDraw>
         ;
 
