@@ -3,6 +3,13 @@
 #include <Intro/HookGameEvents/HookGameEvents.hpp>
 #include <Support/ClientPanorama/ClientPanorama.hpp>
 
+namespace CS2 {
+    class CCSGO_HudDeathPanel :public CPanel2D, public CCSGOHudElement {
+    public:
+        static const char* GetGameName() { return "CCSGO_HudDeathPanel"; }
+    };
+}
+
 class DeathFix final :public CSModule<DeathFix> {
     TKSReflBool(showDeathPanel, true);
 
@@ -14,9 +21,9 @@ class DeathFix final :public CSModule<DeathFix> {
     std::unique_ptr<tks::Hook> hkPos_SetShow_GetPlayerPawn = nullptr;
     std::unique_ptr<tks::Hook> hkPos_OnThink_GetPlayerPawn = nullptr;
 
-    using DeathPanel_Show_t = void(*)(uintptr_t);
+    using DeathPanel_Show_t = void(*)(CS2::CCSGO_HudDeathPanel*);
     DeathPanel_Show_t pDeathPanel_Show = nullptr;
-    using DeathPanel_Hide_t = void(*)(uintptr_t);
+    using DeathPanel_Hide_t = void(*)(CS2::CCSGO_HudDeathPanel*);
     std::unique_ptr<tks::Hook> hkDeathPanel_Hide_t = nullptr;
 
     bool Init()override;

@@ -122,11 +122,11 @@ void DeathFix::OnMainLoop() {
         if (!this->gameWantHideDeathPanel)return false;
         auto pOBing = this->CS2Entitys->TryGetObservingPawn();
         if (pOBing && tks::MRead(pOBing->m_iHealth()) <= 0)return false;
-        auto pDeathPanel = this->pClientPanorama->FindHudElement("CCSGO_HudDeathPanel");
+        auto* pDeathPanel = this->pClientPanorama->FindHudElement<CS2::CCSGO_HudDeathPanel>();
         if (!pDeathPanel)return false;
         this->needShowAndTick = std::nullopt;
         this->gameWantHideDeathPanel = false;
-        reinterpret_cast<DeathPanel_Hide_t>(this->hkDeathPanel_Hide_t->pMaybeRawFunc)(pDeathPanel - 32);
+        reinterpret_cast<DeathPanel_Hide_t>(this->hkDeathPanel_Hide_t->pMaybeRawFunc)(pDeathPanel);
         return true;
         };
 
@@ -148,8 +148,8 @@ void DeathFix::OnMainLoop() {
         return;
     }
     
-    auto pDeathPanel = this->pClientPanorama->FindHudElement("CCSGO_HudDeathPanel");
+    auto pDeathPanel = this->pClientPanorama->FindHudElement<CS2::CCSGO_HudDeathPanel>();
     if (!pDeathPanel)return;
-    this->pDeathPanel_Show(pDeathPanel - 32);
+    this->pDeathPanel_Show(pDeathPanel);
     this->needShowAndTick = std::nullopt;
 }

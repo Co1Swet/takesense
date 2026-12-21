@@ -33,22 +33,27 @@ namespace CS2 {
         uint8_t pad1[0x48 - 0x40 - sizeof(int32_t)];
         CS2::C_UtlVectorEmbeddedNetworkVar<CDamageRecord> m_DamageList;
     };
+
+    class CCSGO_HudTeamCounter :public CPanel2D, public CCSGOHudElement {
+    public:
+        static const char* GetGameName() { return "CCSGO_HudTeamCounter"; }
+    };
 }
 
 class HookDamageReport final :public CSModule<HookDamageReport> {
     ClientPanorama* pClientPanorama = nullptr;
     DamageRecorder* pDamageRecorder = nullptr;
-    // 由于player_hurt在Check_m_nSendUpdate之后才会触发，通过这个标记来判断是否需要刷新，然后在下一次主循环刷新
+
     bool needUpdate = false;
-   
-    using UpdateDamageReport_t = uint64_t(*)(uint64_t);
+
+    using UpdateDamageReport_t = uint64_t(*)(CS2::CCSGO_HudTeamCounter*);
     UpdateDamageReport_t pFunc_UpdateDamageReport = nullptr;
     std::unique_ptr<tks::Hook> hkPos_GettedController = nullptr;
     tks::Hook::Then OnPos_GettedController(tks::Hook* hk, RegContext* ctx);
     std::unique_ptr<tks::Hook> hkFunc_UpdateDamageReport = nullptr;
     tks::Hook::Then OnUpdateDamageReport(tks::Hook* hk, RegContext* ctx);
 
-    using DispatchClearAllPostRoundDamageReportPanels_t = void(*)(uint64_t);
+    using DispatchClearAllPostRoundDamageReportPanels_t = void(*)(CS2::CCSGO_HudTeamCounter*);
     DispatchClearAllPostRoundDamageReportPanels_t pRawDispatchClearAllPostRoundDamageReportPanels = nullptr;
     std::unique_ptr<tks::Hook> hkFunc_DispatchClearAllPostRoundDamageReportPanels = nullptr;
 

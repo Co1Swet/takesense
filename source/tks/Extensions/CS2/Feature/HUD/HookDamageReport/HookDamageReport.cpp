@@ -111,7 +111,7 @@ tks::Hook::Then HookDamageReport::OnUpdateDamageReport(tks::Hook* hk, RegContext
     pDamageServices->m_DamageList.m_nSize = pool.Count();
     pDamageServices->m_DamageList.m_pData = pool.Data();
 
-    auto r = hk->CallMaybeAs<UpdateDamageReport_t>(ctx->rcx);
+    auto r = hk->CallMaybeAs<UpdateDamageReport_t>((CS2::CCSGO_HudTeamCounter*)ctx->rcx);
     ctx->rax = r;
     // 恢复
     pDamageServices->m_DamageList.m_nSize = origSize;
@@ -121,11 +121,11 @@ tks::Hook::Then HookDamageReport::OnUpdateDamageReport(tks::Hook* hk, RegContext
 
 void HookDamageReport::UpdateDamageReport() {
     try {
-        auto pCCSGO_HudTeamCounter = this->pClientPanorama->FindHudElement("CCSGO_HudTeamCounter");
-        if (!pCCSGO_HudTeamCounter)return;
+        auto pCounter = this->pClientPanorama->FindHudElement<CS2::CCSGO_HudTeamCounter>();
+        if (!pCounter)return;
         auto rule = this->CS2->client.dwGameRules();
         if (rule->IsGameActive())return;
-        this->pFunc_UpdateDamageReport(pCCSGO_HudTeamCounter - 32);
+        this->pFunc_UpdateDamageReport(pCounter);
     }
     catch (const tks::Exception& e) {
         this->LogError(e);
@@ -134,9 +134,9 @@ void HookDamageReport::UpdateDamageReport() {
 }
 void HookDamageReport::ClearDamageReport() {
     try {
-        auto pCCSGO_HudTeamCounter = this->pClientPanorama->FindHudElement("CCSGO_HudTeamCounter");
-        if (!pCCSGO_HudTeamCounter)return;
-        this->pRawDispatchClearAllPostRoundDamageReportPanels(pCCSGO_HudTeamCounter - 32);
+        auto pCounter = this->pClientPanorama->FindHudElement<CS2::CCSGO_HudTeamCounter>();
+        if (!pCounter)return;
+        this->pRawDispatchClearAllPostRoundDamageReportPanels(pCounter);
     }
     catch (const tks::Exception& e) {
         this->LogError(e);
