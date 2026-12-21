@@ -70,17 +70,13 @@ tks::Hook::Then HookWindow::HandleWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, L
         }
     }
     if (uMsg == WM_CLOSE) {
-        int result = MessageBoxW(hWnd,
-            L"要关闭游戏前，必须先关闭 TakeSense。\n点击“确定”关闭 TakeSense，之后可再次尝试关闭游戏。",
-            L"TakeSense 警告",
-            MB_OKCANCEL | MB_ICONWARNING | MB_TOPMOST
-        );
-        if (result == IDOK) {
-            this->hkWndProc->Detach();
-            this->LogWarning(I18n("sys.shutdown_warning"));
-            this->PublishAsync("System/Stop"_hash);
-        }
+        this->hkWndProc->Detach();
+        this->LogWarning("即将关闭系统");
+        this->PublishAsync("System/Stop"_hash);
         return tks::Hook::Then::Return;
     }
     return tks::Hook::Then::Continue;
+}
+bool HookWindow::Deinit() {
+    return PostMessageW(this->hCS2Wnd, WM_CLOSE, 0, 0);
 }

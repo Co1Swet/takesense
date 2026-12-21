@@ -99,7 +99,7 @@ void Win32Starter::Run() {
             }
         }
     }
-    this->LogWarning(I18n("sys.shutdown_warning"));
+    this->LogWarning("即将关闭系统");
     this->PublishAsync("System/Stop"_hash);
     this->SendTask("Stop", "TKSMain", []() {
         ins->pUISystem->HandleUpdate();

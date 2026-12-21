@@ -8,7 +8,7 @@ void tks::Worker::Start() {
         // 用于可中断等待的对象
         std::mutex dummyMutex;
         std::condition_variable_any cv;
-        constexpr auto cycleDuration = std::chrono::milliseconds(10);
+        constexpr auto cycleDuration = std::chrono::milliseconds(20);
 
         auto cycle = [&]() {
             while (!stoken.stop_requested()) {
@@ -26,7 +26,7 @@ void tks::Worker::Start() {
                         it = this->tasks.erase(it);
                     }
                 }
-                // 限速：若整个周期不足 10ms，则休眠剩余时间
+                // 限速：若整个周期不足，则休眠剩余时间
                 auto elapsed = std::chrono::steady_clock::now() - cycleStart;
                 if (elapsed < cycleDuration) {
                     auto remaining = cycleDuration - elapsed;

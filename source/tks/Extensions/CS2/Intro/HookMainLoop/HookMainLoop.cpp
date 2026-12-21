@@ -41,15 +41,8 @@ bool HookMainLoop::Init() {
         std::string_view name = pCmd->m_pszName;
         if (name != "quit")return;
         ins->hkQuit = tks::Hook::Create((uint8_t*)pCmd->pConCmdCallback, [](tks::Hook* hk, RegContext* ctx) {
-            int result = MessageBoxW(NULL,
-                L"要关闭游戏前，必须先关闭 TakeSense。\n点击“确定”关闭 TakeSense，之后可再次尝试关闭游戏。",
-                L"TakeSense 警告",
-                MB_OKCANCEL | MB_ICONWARNING | MB_TOPMOST
-                );
-            if (result == IDOK) {
-                ins->LogWarning(I18n("sys.shutdown_warning"));
-                ins->PublishAsync("System/Stop"_hash);
-            }
+            ins->LogWarning("即将关闭系统");
+            ins->PublishAsync("System/Stop"_hash);
             ctx->rax = 0;
             return tks::Hook::Then::Return;
             }) | value_or_throw;

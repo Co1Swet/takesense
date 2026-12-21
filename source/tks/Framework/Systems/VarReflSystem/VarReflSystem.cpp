@@ -25,6 +25,7 @@ bool tks::VarReflSystem::Init() {
     (*this)
         .SubscribeAsyncEx<void>("VarRefl/Override")
         .SubscribeAsyncEx<void>("VarRefl/Save")
+        .SubscribeAsync("Core/Tick60")
         ;
 
     this->SubscribeSync("System/Init/End", [](auto&&...) {
@@ -52,6 +53,7 @@ void tks::VarReflSystem::ProcessMsg(tks::Message& msg) {
         this->TrySetVarValue(key, strValue);
         break;
     }
+    case "Core/Tick60"_hash:
     case "VarRefl/Save"_hash: {
         this->SaveVars();
         break;
@@ -87,7 +89,7 @@ void tks::VarReflSystem::TrySetVarValue(const std::string& key, const std::strin
 
 void tks::VarReflSystem::SaveVars()const {
     this->LogInfo("正在执行变量序列化");
-    YAML::Node root;
+    YAML::Node root{};
     std::ofstream fout(this->pthCfg.wstring());
     uint64_t succ = 0;
     for (auto& var : this->reflVars) {
@@ -102,12 +104,10 @@ void tks::VarReflSystem::SaveVars()const {
     }
     fout << root;
     if (succ == this->reflVars.size()) {
-        this->LogSucc(std::format("成功序列化反射变量 {} 个到 {}", succ, this->pthCfg.string()));
+        return this->LogSucc(std::format("成功序列化反射变量 {} 个到 {}", succ, this->pthCfg.string()));
     }
-    else {
-        this->LogWarning(std::format("成功序列化反射变量 {} 个到 {}，失败 {} 个",
-            succ, this->pthCfg.string(), this->reflVars.size()));
-    }
+    this->LogWarning(std::format("成功序列化反射变量 {} 个到 {}，失败 {} 个",
+        succ, this->pthCfg.string(), this->reflVars.size()));
 }
 
 bool tks::VarReflSystem::Deinit() {

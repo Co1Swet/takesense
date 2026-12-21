@@ -14,4 +14,5 @@ class HookWindow final : public tks::Module<HookWindow>, public HookMixin<HookWi
     tks::Hook::Then HandleWndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
     bool Init()override;
+    bool Deinit()override;
 };
