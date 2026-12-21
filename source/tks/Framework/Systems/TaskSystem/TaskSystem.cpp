@@ -1,42 +1,29 @@
 #include "TaskSystem.hpp"
+#include <tks/Framework/Base/CharUtility/CharUtility.hpp>
 #include <tks/Framework/Core/Core.hpp>
 #include <tks/Framework/Core/ModuleManager/ModuleManager.hpp>
 #include <tks/Framework/Systems/Systems.hpp>
+#include <Windows.h>
 
-void tks::Worker::Start() {
+void tks::TaskSystem::Worker::Start() {
     this->t = std::jthread([this](std::stop_token stoken) {
-        // 用于可中断等待的对象
-        std::mutex dummyMutex;
-        std::condition_variable_any cv;
-        constexpr auto cycleDuration = std::chrono::milliseconds(20);
+        if (this->name.empty())ErrorTerminate("不能创建空名称工作者");
+        auto fullName = "TKS_" + this->name;
+        const auto threadName = tks::CharUtility::U8ToW(fullName);
+        if (threadName.empty()) {
+            ins->LogError("名称向UTF-16转换失败！");
+        }
+        else if (FAILED(SetThreadDescription(GetCurrentThread(), threadName.c_str()))) {
+            ins->LogError("SetThreadDescription失败！");
+        }
+        else {
+            ins->LogSucc(std::format("{}已经启动", fullName));
+        }
 
         auto cycle = [&]() {
             while (!stoken.stop_requested()) {
-                auto cycleStart = std::chrono::steady_clock::now();
-                // 尽量清空并发队列，收集任务
-                tks::Task task;
-                while (queue.try_dequeue(task)) {
-                    this->tasks.push_back(std::move(task));
-                }
-                for (auto it = this->tasks.begin();it != this->tasks.end();) {
-                    if (it->Do()) {
-                        ++it;
-                    }
-                    else {
-                        it = this->tasks.erase(it);
-                    }
-                }
-                // 限速：若整个周期不足，则休眠剩余时间
-                auto elapsed = std::chrono::steady_clock::now() - cycleStart;
-                if (elapsed < cycleDuration) {
-                    auto remaining = cycleDuration - elapsed;
-                    std::unique_lock lock(dummyMutex);
-                    // 等待剩余时间，但能被 stop_token 提前唤醒
-                    cv.wait_for(lock, stoken, remaining, [] { return false; });
-                }
-                // 如果 stop_token 被触发，wait_for 会提前返回，外层 while 检查后退出
-            }
-            };
+                this->OnLoop(stoken);
+            }};
 #ifndef _DEBUG
         try {
             cycle();
@@ -49,6 +36,31 @@ void tks::Worker::Start() {
         cycle();
 #endif
         });
+}
+
+constexpr auto cycleDuration = std::chrono::milliseconds(20);
+
+void tks::TaskSystem::Worker::OnLoop(std::stop_token stoken) {
+    auto cycleStart = std::chrono::steady_clock::now();
+    // 尽量清空并发队列，收集任务
+    tks::Task task;
+    while (queue.try_dequeue(task)) {
+        this->tasks.push_back(std::move(task));
+    }
+    for (auto it = this->tasks.begin();it != this->tasks.end();) {
+        auto keep = it->Do();
+        if (keep)++it;
+        else it = this->tasks.erase(it);
+    }
+    // 限速：若整个周期不足，则休眠剩余时间
+    auto elapsed = std::chrono::steady_clock::now() - cycleStart;
+    if (elapsed < cycleDuration) {
+        auto remaining = cycleDuration - elapsed;
+        std::unique_lock lock(this->dummyMutex);
+        // 等待剩余时间，但能被 stop_token 提前唤醒
+        this->cv.wait_for(lock, stoken, remaining, [] { return false; });
+    }
+    // 如果 stop_token 被触发，wait_for 会提前返回，外层 while 检查后退出
 }
 
 bool tks::TaskSystem::Init() {
@@ -88,7 +100,7 @@ void tks::TaskSystem::ProcessMsg(tks::Message& msg) {
 void tks::TaskSystem::HandleAddTask(tks::Task&& task) {
     auto it = this->workers.find(task.targetWorker);
     if (it == this->workers.end()) {
-        this->workers[task.targetWorker] = std::make_unique<tks::Worker>();
+        this->workers[task.targetWorker] = std::make_unique<tks::TaskSystem::Worker>();
         this->workers[task.targetWorker]->name = task.targetWorker;
         this->workers[task.targetWorker]->Start();
         this->LogSucc(std::format("成功创建工作者：{}", task.targetWorker));
