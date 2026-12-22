@@ -59,17 +59,23 @@ std::optional<av::VideoEncoderContext> VEncodeController::OpenEncoder(const Medi
     vEncoderContext.setTimeBase(this->timeBase);
     vEncoderContext.setMaxBFrames(rp.maxBFrames);
 
+    const int fps = rp.targetFPS.load(std::memory_order_acquire);
     if (rp.gopSize > 0) {
         vEncoderContext.setGopSize(rp.gopSize);
     }
-    else if (rp.targetFPS > 0) {
-        vEncoderContext.setGopSize(rp.targetFPS * 2);
+    else if (fps > 0) {
+        vEncoderContext.setGopSize(fps * 2);
     }
     else {
         vEncoderContext.setGopSize(120);
     }
 
-    vEncoderContext.setBitRate(rp.bitrate.load());
+    auto bitrate = rp.CalculateVideoBitrate();
+    if (!bitrate) {
+        this->LogError("无法计算视频码率，请检查分辨率和 bppf 设置");
+        return std::nullopt;
+    }
+    vEncoderContext.setBitRate(*bitrate);
 
     av::Dictionary opts = iEncoder->PrepareOpen(&vEncoderContext);
     try {

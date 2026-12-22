@@ -84,7 +84,7 @@ av::Dictionary H264Nvenc::PrepareOpen(av::VideoEncoderContext* ctx) const {
     }
     else if (rc == "cbr") {
         opts["rc"].set("cbr");
-        // 保留 controller 设的 rp.bitrate
+        // 保留 controller 根据分辨率和帧率计算的码率
         if (qmaxVal > 0) opts["qmax"].set(std::to_string(std::clamp(qmaxVal, 1, 51)));
     }
     else {
