@@ -15,6 +15,7 @@ add_library(CS2Visual STATIC
     WeatherSystem/FineParticleRain/FineParticleRain.cpp
     WeatherSystem/StreakRain/StreakRain.cpp
     WeatherSystem/SnowEffect/SnowEffect.cpp
+    WeatherSystem/SlowSnow/SlowSnow.cpp
 )
 
 target_link_libraries(CS2Visual PUBLIC

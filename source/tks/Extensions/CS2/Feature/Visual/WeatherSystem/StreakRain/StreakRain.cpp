@@ -1,7 +1,7 @@
 #include "StreakRain.hpp"
 #include <Intro/HookView/HookView.hpp>
 
-static auto path = "particles/general/streak_rain.vpcf";
+constexpr auto path = "particles/general/streak_rain.vpcf";
 
 void StreakRain::Menu() {
     auto node = tks::UI::RAIITreeNodeEx("粗粒度雨");

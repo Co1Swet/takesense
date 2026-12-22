@@ -10,11 +10,13 @@
 #include "SkyController/SkyController.hpp"
 #include "SpecTargetUI/SpecTargetUI.hpp"
 #include "WorldDraw/WorldDraw.hpp"
+
 #include "WeatherSystem/WeatherSystem.hpp"
 #include "WeatherSystem/PPOGTransform/PPOGTransform.hpp"
 #include "WeatherSystem/FineParticleRain/FineParticleRain.hpp"
 #include "WeatherSystem/StreakRain/StreakRain.hpp"
 #include "WeatherSystem/SnowEffect/SnowEffect.hpp"
+#include "WeatherSystem/SlowSnow/SlowSnow.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -37,6 +39,7 @@ tks::Framework::ModuleManager& CreateCS2VisualModules(tks::Framework::ModuleMana
         | CreateModule<FineParticleRain>
         | CreateModule<StreakRain>
         | CreateModule<SnowEffect>
+        | CreateModule<SlowSnow>
         //| CreateModule<WorldDraw>
         ;
 

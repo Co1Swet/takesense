@@ -1,10 +1,10 @@
 #include "SnowEffect.hpp"
 #include <Intro/HookView/HookView.hpp>
 
-static auto path = "particles/general/snow_effect.vpcf";
+constexpr auto path = "particles/general/snow_effect.vpcf";
 
 void SnowEffect::Menu() {
-    auto node = tks::UI::RAIITreeNodeEx("降雪");
+    auto node = tks::UI::RAIITreeNodeEx("普通雪");
     if (!node)return;
 
     tks::UI::Checkbox("启用", this->enable);

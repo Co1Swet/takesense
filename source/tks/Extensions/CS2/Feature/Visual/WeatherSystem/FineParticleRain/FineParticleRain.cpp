@@ -1,7 +1,7 @@
 #include "FineParticleRain.hpp"
 #include <Intro/HookView/HookView.hpp>
 
-static auto path = "particles/general/fine_particle_rain.vpcf";
+constexpr auto path = "particles/general/fine_particle_rain.vpcf";
 
 void FineParticleRain::Menu() {
     auto node = tks::UI::RAIITreeNodeEx("细粒度雨");
