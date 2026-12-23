@@ -1,5 +1,5 @@
 add_library(CS2Intro STATIC
-    CSController/CSController.cpp
+    CS2Wrapper/CS2Wrapper.cpp
     GFuncBind/GFuncBind.cpp
     ClientEntitySystem/ClientEntitySystem.cpp
     BackgroundEntityScan/BackgroundEntityScan.cpp

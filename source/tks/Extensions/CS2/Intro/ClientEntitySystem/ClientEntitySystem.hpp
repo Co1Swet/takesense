@@ -2,9 +2,9 @@
 #include <tks/Framework/Framework.hpp>
 #include <Game/tree/tree.hpp>
 
-class CSController;
+class CS2Wrapper;
 class ClientEntitySystem final :public tks::Module<ClientEntitySystem> {
-    CSController* CS2 = nullptr;
+    CS2Wrapper* CS2 = nullptr;
 
     bool Init()override;
 public:

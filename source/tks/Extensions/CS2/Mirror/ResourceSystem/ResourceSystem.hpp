@@ -15,7 +15,6 @@ struct CBufferStringResource {
 };
 
 class ResourceSystem final :public CSModule<ResourceSystem> {
-    tks::Memory::DllModule resourcesystem{};
     void* pGameResourcesystem = nullptr;
 
     using FindResourceByHash_t = uint64_t(*)(uint64_t, uint64_t);

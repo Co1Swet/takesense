@@ -3,18 +3,10 @@
 #include <tks/Utils/WinExt/WinExt.hpp>
 #include <Intro/Signatures.hpp>
 #include <Game/Games.hpp>
-#include <tks/Utils/MemInsights/RetEditor/RetEditor.hpp>
 #include <tks/Utils/WinExt/HookMixin.hpp>
 
-class CSController final :public tks::Module<CSController>, public HookMixin<CSController> {
-    std::unique_ptr<tks::Hook>hkSource2Client002_Init = nullptr;
-    std::unique_ptr<tks::Hook>hkSource2EngineToClient001_IsPlayingDemo = nullptr;
-
-    RetEditor checkSource2EngineToClient001_IsPlayingDemo{};
-    std::atomic<bool> Source2EngineToClient001ForceReturn = false;
-    std::atomic<bool> Source2EngineToClient001ForceReturnValue = true;
-
-    void Window();
+class CS2Wrapper final :public tks::Module<CS2Wrapper>, public HookMixin<CS2Wrapper> {
+    std::unique_ptr<tks::Hook> hkSource2Client002_Init = nullptr;
 
     void OnClientLoad(tks::Message& msg);
     void OnEngine2Load(tks::Message& msg);
@@ -29,6 +21,7 @@ public:
     tks::Memory::DllModule tier0{};
     tks::Memory::DllModule panorama{};
     tks::Memory::DllModule scenesystem{};
+    tks::Memory::DllModule resourcesystem{};
 
     void* pSource2Client002 = nullptr;
     void* Source2EngineToClient001 = nullptr;

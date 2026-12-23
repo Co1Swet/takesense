@@ -11,13 +11,12 @@ bool ResourceSystem::Init() {
 }
 
 void ResourceSystem::OnResourceSystem() {
-    this->resourcesystem = tks::Memory::DllModule(L"resourcesystem.dll");
-    this->pGameResourcesystem = (void*)(this->resourcesystem.GetBaseAddress() +
+    this->pGameResourcesystem = (void*)(this->CS2->resourcesystem.GetBaseAddress() +
         cs2_dumper::interfaces::resourcesystem_dll::ResourceSystem013);
     if (!this->pGameResourcesystem)tks::ErrorTerminate("找不到游戏资源系统");
     this->LogSucc("查找到游戏资源系统");
 
-    ins->pFindByHash = (FindResourceByHash_t)this->resourcesystem.GetTextRegion().
+    ins->pFindByHash = (FindResourceByHash_t)this->CS2->resourcesystem.GetTextRegion().
         FindRegion(CS2::Signatures::ResourceSystem::Func_FindResourceByHash).Data();
 }
 

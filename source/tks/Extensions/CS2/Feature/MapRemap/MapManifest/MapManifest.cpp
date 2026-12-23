@@ -24,7 +24,7 @@ bool MapManifest::Init() {
         });
 
     this->SubscribeSync("Hook/LoadLibraryExW/resourcesystem.dll", [](auto&&...) {
-        auto textRegion = tks::Memory::DllModule(L"resourcesystem.dll").GetTextRegion();
+        auto textRegion = ins->CS2->resourcesystem.GetTextRegion();
         auto t = textRegion.FindRegion(CS2::Signatures::MapRemap::Pos_Log_Failedloading).Data();
         ins->hkPos_Log_Failedloading = tks::Hook::Create(t, [](tks::Hook* hk, RegContext* ctx) {
             auto pPath = std::bit_cast<const char*>(ctx->rax);

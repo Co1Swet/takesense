@@ -1,6 +1,5 @@
 #include "TrailsController.hpp"
 #include <tks/Framework/Base/UI/UI.hpp>
-#include <Intro/CSController/CSController.hpp>
 #include <Intro/HookConsole/HookConsole.hpp>
 #include <Mirror/ParticleManager/ParticleManager.hpp>
 #include <Support/PlayerHub/PlayerHub.hpp>

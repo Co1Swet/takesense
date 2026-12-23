@@ -30,7 +30,7 @@ GraphicsManager.showWindow: false
 ChromaKeyOverlay.showWindow: false
 HookWindow.showWindow: false
 HookD3D11.showWindow: false
-CSController.showWindow: false
+CS2Wrapper.showWindow: false
 GFuncBind.showWindow: false
 HookDemo.showWindow: false
 ClientEntitySystem.showWindow: false

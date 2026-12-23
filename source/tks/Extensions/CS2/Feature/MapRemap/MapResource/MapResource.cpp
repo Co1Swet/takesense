@@ -5,7 +5,7 @@ bool MapResource::Init() {
     constexpr uint64_t kVmdlTypeId = 0x6C646D76ULL;
 
     this->SubscribeSync("Hook/LoadLibraryExW/resourcesystem.dll", [](auto&&...) {
-        auto textRegion = tks::Memory::DllModule(L"resourcesystem.dll").GetTextRegion();
+        auto textRegion = ins->CS2->resourcesystem.GetTextRegion();
         auto tFunc_RequestResourceByHash = textRegion.
             FindRegion(CS2::Signatures::MapRemap::Func_RequestResourceByHash).Data();
 

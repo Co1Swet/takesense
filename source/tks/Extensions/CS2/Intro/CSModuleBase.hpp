@@ -1,5 +1,5 @@
 #pragma once
-#include <Intro/CSController/CSController.hpp>
+#include <Intro/CS2Wrapper/CS2Wrapper.hpp>
 #include <Intro/ClientEntitySystem/ClientEntitySystem.hpp>
 #include <tks/Utils/WinExt/HookMixin.hpp>
 #include <Intro/HookConsole/CSConMixin.hpp>
@@ -37,7 +37,7 @@ class CSModuleMixin :public HookMixin<T>, public CSConMixin<T> {
     T* This() { return static_cast<T*>(this); }
     const T* This() const { return static_cast<const T*>(this); }
 public:
-    CSController* CS2 = nullptr;
+    CS2Wrapper* CS2 = nullptr;
     HookView* CS2View = nullptr;
     TimeController* CS2Time = nullptr;
     PlayerHub* Hub = nullptr;
@@ -48,7 +48,7 @@ public:
 protected:
     CSModuleMixin() {
         This()->preInits.push_back([this]() -> bool {
-            this->CS2 = This()->FindModule<CSController>();
+            this->CS2 = This()->FindModule<CS2Wrapper>();
             this->CS2View = This()->FindModule<HookView>();
             this->CS2Time = This()->FindModule<TimeController>();
             this->Hub = This()->FindModule<PlayerHub>();

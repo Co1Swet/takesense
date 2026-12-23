@@ -2,7 +2,7 @@
 #include <Intro/Bases.hpp>
 #include "HookWindow/HookWindow.hpp"
 #include "HookD3D11/HookD3D11.hpp"
-#include "CSController/CSController.hpp"
+#include "CS2Wrapper/CS2Wrapper.hpp"
 #include "HookConsole/HookConsole.hpp"
 #include "HookEntitySystem/HookEntitySystem.hpp"
 #include "HookView/HookView.hpp"
@@ -20,7 +20,7 @@ tks::Framework::ModuleManager& CreateCS2IntroModules(tks::Framework::ModuleManag
     manager
         | CreateModule<HookWindow>
         | CreateModule<HookD3D11>
-        | CreateModule<CSController>
+        | CreateModule<CS2Wrapper>
         | CreateModule<GFuncBind>
         | CreateModule<HookDemo>
         | CreateModule<ClientEntitySystem>

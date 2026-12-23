@@ -1,16 +1,8 @@
-#include "CSController.hpp"
+#include "CS2Wrapper.hpp"
 #include <tks/Framework/Base/UI/UI.hpp>
 #include <Intro/Intros.hpp>
 
-void CSController::Window() {
-    auto w = tks::UI::RAIIWindow("实验性功能");
-    if (!w || !w.ShouldDraw())return;
-    tks::UI::Checkbox("Source2EngineToClient001 强制返回？", this->Source2EngineToClient001ForceReturn);
-    tks::UI::Checkbox("Source2EngineToClient001 返回值", this->Source2EngineToClient001ForceReturnValue);
-    this->checkSource2EngineToClient001_IsPlayingDemo.Render();
-}
-
-bool CSController::Init() {
+bool CS2Wrapper::Init() {
     (*this)
         .SubscribeSync("Hook/LoadLibraryExW/client.dll", [](tks::Message& msg) {return ins->OnClientLoad(msg);})
         .SubscribeSync("Hook/LoadLibraryExW/engine2.dll", [](tks::Message& msg) {return ins->OnEngine2Load(msg);})
@@ -20,6 +12,9 @@ bool CSController::Init() {
 
     this->SubscribeSync("Hook/LoadLibraryExW/scenesystem.dll", [](tks::Message& msg) {
         ins->scenesystem = tks::Memory::DllModule(L"scenesystem.dll");
+        });
+    this->SubscribeSync("Hook/LoadLibraryExW/resourcesystem.dll", [](tks::Message& msg) {
+        ins->resourcesystem = tks::Memory::DllModule(L"resourcesystem.dll");
         });
 
     this->SendTask("Update", "CSControl", []()->bool {
@@ -32,7 +27,7 @@ bool CSController::Init() {
     return true;
 }
 
-void CSController::OnClientLoad(tks::Message& msg) {
+void CS2Wrapper::OnClientLoad(tks::Message& msg) {
     this->client = CS2::Module::Client(L"client.dll");
     this->pSource2Client002 = this->client.GetProcAddressT<void* (const char*, int*)>("CreateInterface")("Source2Client002", nullptr);
     this->hkSource2Client002_Init = tks::Hook::Create((uint8_t*)IVClass::Assume(this->pSource2Client002)->GetVFuncPtr(3),
@@ -62,25 +57,14 @@ void CSController::OnClientLoad(tks::Message& msg) {
         return true;
         });
 }
-void CSController::OnEngine2Load(tks::Message& msg) {
+void CS2Wrapper::OnEngine2Load(tks::Message& msg) {
     this->engine2 = CS2::Module::engine2(L"engine2.dll");
-    this->Source2EngineToClient001 = this->engine2.GetProcAddressT<void* (const char*, int*)>("CreateInterface")("Source2EngineToClient001", nullptr);
-    // for show speaker
-    this->hkSource2EngineToClient001_IsPlayingDemo = tks::Hook::Create((uint8_t*)IVClass::Assume(Source2EngineToClient001)->GetVFuncPtr(42), [](tks::Hook* hk, RegContext* ctx) {
-        using Source2EngineToClient001_IsPlayingDemo_t = bool(*)(void*);
-        *(bool*)(&ctx->rax) = reinterpret_cast<Source2EngineToClient001_IsPlayingDemo_t>(hk->pMaybeRawFunc)(reinterpret_cast<void*>(ctx->rcx));
-        // if (ins->checkSource2EngineToClient001_IsPlayingDemo.Check(hk, ctx)) {
-        //     if (ins->Source2EngineToClient001ForceReturn) {
-        //         *(bool*)(&ctx->rax) = ins->Source2EngineToClient001ForceReturnValue;
-        //     }
-        // }
-        return tks::Hook::Then::Return;
-        }) | value_or_throw;
-    this->RegisterAttachHook(this->hkSource2EngineToClient001_IsPlayingDemo, "Source2EngineToClient001::IsPlayingDemo");
+    this->Source2EngineToClient001 = this->engine2.GetProcAddressT<void* (const char*, int*)>
+        ("CreateInterface")("Source2EngineToClient001", nullptr);
 }
-void CSController::OnTier0Load(tks::Message& msg) {
+void CS2Wrapper::OnTier0Load(tks::Message& msg) {
     this->tier0 = tks::Memory::DllModule(L"tier0.dll");
 }
-void CSController::OnPanoramaLoad(tks::Message& msg) {
+void CS2Wrapper::OnPanoramaLoad(tks::Message& msg) {
     this->panorama = tks::Memory::DllModule(L"panorama.dll");
 }

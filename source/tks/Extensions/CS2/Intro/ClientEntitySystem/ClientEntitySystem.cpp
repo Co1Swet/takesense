@@ -1,9 +1,9 @@
 #include "ClientEntitySystem.hpp"
 #include <tks/Utils/WinExt/WinExt.hpp>
-#include <Intro/CSController/CSController.hpp>
+#include <Intro/CS2Wrapper/CS2Wrapper.hpp>
 
 bool ClientEntitySystem::Init() {
-    this->CS2 = this->FindModule<CSController>();
+    this->CS2 = this->FindModule<CS2Wrapper>();
 
     return true;
 }
