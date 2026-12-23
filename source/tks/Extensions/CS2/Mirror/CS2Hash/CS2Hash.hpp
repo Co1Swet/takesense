@@ -26,4 +26,6 @@ public:
     uint32_t weapon = 0;
     uint32_t weapon_itemid = 0;
     uint32_t weapon_fauxitemid = 0;
+
+    uint32_t reason = 0;
 };

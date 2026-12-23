@@ -141,31 +141,26 @@ namespace CS2 {
     };
 #pragma pack(pop)
 }
-// 验证开头的 bool
 static_assert(
     offsetof(CS2::C_CSGameRules, m_bFreezePeriod) ==
     cs2_dumper::schemas::client_dll::C_CSGameRules::m_bFreezePeriod,
     "C_CSGameRules::m_bFreezePeriod offset mismatch!"
     );
-// 验证新插入的 m_nActiveMutators
 static_assert(
     offsetof(CS2::C_CSGameRules, m_nActiveMutators) ==
     cs2_dumper::schemas::client_dll::C_CSGameRules::m_nActiveMutators,
     "C_CSGameRules::m_nActiveMutators offset mismatch!"
     );
-// 验证跨越对齐边界的 uint64
 static_assert(
     offsetof(CS2::C_CSGameRules, m_ullLocalMatchID) ==
     cs2_dumper::schemas::client_dll::C_CSGameRules::m_ullLocalMatchID,
     "C_CSGameRules::m_ullLocalMatchID offset mismatch!"
     );
-// 验证用到的 m_nRoundStartCount
 static_assert(
     offsetof(CS2::C_CSGameRules, m_nRoundStartCount) ==
     cs2_dumper::schemas::client_dll::C_CSGameRules::m_nRoundStartCount,
     "C_CSGameRules::m_nRoundStartCount offset mismatch!"
     );
-// 验证结尾的 double
 static_assert(
     offsetof(CS2::C_CSGameRules, m_flLastPerfSampleTime) ==
     cs2_dumper::schemas::client_dll::C_CSGameRules::m_flLastPerfSampleTime,

@@ -35,6 +35,8 @@ bool CS2Hash::Init() {
         ins->weapon_itemid = ins->WrapHash("weapon_itemid");
         ins->weapon_fauxitemid = ins->WrapHash("weapon_fauxitemid");
 
+        ins->reason = ins->WrapHash("reason");
+
         ins->LogSucc("找到CS2哈希函数并计算哈希值");
         });
 

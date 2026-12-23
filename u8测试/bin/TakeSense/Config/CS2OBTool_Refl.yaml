@@ -8,7 +8,7 @@ MessageManager.showWindow: false
 UICoordinator.showWindow: false
 UISystem.showWindow: false
 UISystem.rendEnable: false
-UISystem.ifDrawMid: true
+UISystem.ifDrawMid: false
 TaskSystem.showWindow: false
 Logger.showWindow: false
 Debugger.showWindow: false
@@ -22,7 +22,7 @@ WebSocketManager.showWindow: false
 SysController.showWindow: false
 DLLLoadDispatcher.showWindow: false
 FileRedirector.showWindow: false
-TimeLiner.showWindow: true
+TimeLiner.showWindow: false
 FlowClock.showWindow: false
 TimeMarkerManager.showWindow: false
 ShaderCompiler.showWindow: false

@@ -50,6 +50,15 @@ namespace CS2::Msg {
         }
     };
 }
+namespace CS2 {
+    enum class RoundEndReason : int32_t {
+        RoundEnd_TargetBombed = 1,   // C4 爆炸
+        RoundEnd_BombDefused = 7,   // 拆弹
+        RoundEnd_CTWin = 8,   // T 全灭，CT 胜 (t_killed)
+        RoundEnd_TerroristWin = 9,   // CT 全灭，T 胜 (ct_killed)
+        RoundEnd_TargetSaved = 12,  // 时间到未下包
+    };
+}
 
 class RewardFix final :public CSModule<RewardFix> {
     using Func_EmitChatMsgParams_t = void(*)(void* pHudChatDelegate, CS2::Msg::ChatMsg* a2);
@@ -60,4 +69,12 @@ class RewardFix final :public CSModule<RewardFix> {
     void Menu();
     bool Init()override;
     void OnPlayerDeath(CS2::CGameEvent* pEvent);
+    void OnRoundEnd(CS2::CGameEvent* pEvent);
+
+    void Emit(const char* key, int cash);
+    std::optional<int> GetLoseCash(CS2::ui8TeamNum team);
+    void CT(CS2::RoundEndReason reason);
+    void T(CS2::RoundEndReason reason, bool alive);
+
+    void OnRoundStart(CS2::CGameEvent* pEvent);
 };

@@ -26,6 +26,26 @@ bool RewardFix::Init() {
             ins->LogError(e);
         }
         });
+    this->SubscribeSync("Hook/FireEventClientSide/round_end/Pre", [](tks::Message& msg) {
+        try {
+            if (!ins->enable.load(std::memory_order_acquire))return;
+            auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
+            return ins->OnRoundEnd(pEvent);
+        }
+        catch (const tks::Exception& e) {
+            ins->LogError(e);
+        }
+        });
+    this->SubscribeSync("Hook/FireEventClientSide/round_start/Pre", [](tks::Message& msg) {
+        try {
+            if (!ins->enable.load(std::memory_order_acquire))return;
+            auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
+            return ins->OnRoundStart(pEvent);
+        }
+        catch (const tks::Exception& e) {
+            ins->LogError(e);
+        }
+        });
 
     this->UIRegisterCallback("UI.HUD.Down", [](auto&&...) {
         ins->Menu();
@@ -74,4 +94,101 @@ void RewardFix::OnPlayerDeath(CS2::CGameEvent* pEvent) {
     chat.SetParam(1, std::format("{}", award).c_str());
     chat.SetParam(2, name);
     this->pFunc_EmitChatMsgParams(nullptr, &chat);
+}
+
+std::optional<int> RewardFix::GetLoseCash(CS2::ui8TeamNum team) {
+    auto pGameRules = this->CS2->client.dwGameRules();
+    if (!pGameRules)return std::nullopt;
+    int cur = (team == CS2::ui8TeamNum::CT)
+        ? tks::MRead(&pGameRules->m_iNumConsecutiveCTLoses)
+        : tks::MRead(&pGameRules->m_iNumConsecutiveTerroristLoses);
+    int step = std::clamp(cur - 1, 0, 4);   // 输方已 ++，回退一格
+    return 1400 + step * 500;
+}
+
+void RewardFix::OnRoundEnd(CS2::CGameEvent* pEvent) {
+    try {
+        auto pPawn = this->CS2Entitys->TryGetObservingPawn();
+        if (!pPawn)return;
+        auto team = tks::MRead(pPawn->m_iTeamNum());
+        static CS2::CKV3MemberName kReason{ this->CS2Hashs->reason, -1, nullptr };
+        auto reason = static_cast<CS2::RoundEndReason>(pEvent->GetInt(kReason));
+        if (team == CS2::ui8TeamNum::CT) {
+            this->CT(reason);
+        }
+        else if (team == CS2::ui8TeamNum::T) {
+            auto hp = tks::MRead(pPawn->m_iHealth());
+            this->T(reason, hp > 0);
+        }
+    }
+    catch (const tks::Exception& e) {
+        this->LogError(e);
+    }
+}
+void RewardFix::Emit(const char* key, int cash) {
+    auto msg = CS2::Msg::ChatMsg(key);
+    msg.SetParam(1, std::to_string(cash).c_str());
+    this->pFunc_EmitChatMsgParams(nullptr, &msg);
+}
+void RewardFix::CT(CS2::RoundEndReason reason) {
+
+    auto OnLose = [&]() {
+        auto l = this->GetLoseCash(CS2::ui8TeamNum::CT);
+        if (!l)return;
+        this->Emit("#Team_Cash_Award_Loser_Bonus", *l);
+        };
+
+    switch (reason) {
+    case CS2::RoundEndReason::RoundEnd_TargetBombed: 
+        return OnLose();
+    case CS2::RoundEndReason::RoundEnd_BombDefused: 
+        return this->Emit("#Team_Cash_Award_Win_Defuse_Bomb", 3500);
+    case CS2::RoundEndReason::RoundEnd_CTWin: 
+        return this->Emit("#Team_Cash_Award_Elim_Bomb", 3250);
+    case CS2::RoundEndReason::RoundEnd_TerroristWin:
+        return OnLose();
+    case CS2::RoundEndReason::RoundEnd_TargetSaved:
+        return this->Emit("#Team_Cash_Award_Win_Time", 3250);
+    }
+}
+void RewardFix::T(CS2::RoundEndReason reason, bool alive) {
+    auto OnLose = [&]() {
+        if (alive) return this->Emit("#Team_Cash_Award_No_Income", 0);
+        auto l = this->GetLoseCash(CS2::ui8TeamNum::T);
+        if (!l)return;
+        this->Emit("#Team_Cash_Award_Loser_Bonus", *l);
+        };
+
+    switch (reason) {
+    case CS2::RoundEndReason::RoundEnd_TargetBombed:
+        return this->Emit("#Team_Cash_Award_T_Win_Bomb", 3500);
+    case CS2::RoundEndReason::RoundEnd_BombDefused:
+        this->Emit("#Team_Cash_Award_Planted_Bomb_But_Defused", 600);
+        return OnLose();
+    case CS2::RoundEndReason::RoundEnd_CTWin:
+        return OnLose();
+    case CS2::RoundEndReason::RoundEnd_TerroristWin:
+        return this->Emit("#Team_Cash_Award_Elim_Bomb", 3250);
+    case CS2::RoundEndReason::RoundEnd_TargetSaved:
+        return OnLose();
+    }
+}
+
+void RewardFix::OnRoundStart(CS2::CGameEvent* pEvent) {
+    try {
+        auto pPawn = this->CS2Entitys->TryGetObservingPawn();
+        if (!pPawn)return;
+        auto team = tks::MRead(pPawn->m_iTeamNum());
+        auto pGameRule = this->CS2->client.dwGameRules();
+        if (!pGameRule)return;
+
+        auto s = pGameRule->m_iRoundStartRoundNumber;
+        auto alive = pGameRule->m_iMatchStats_PlayersAlive_CT[s];
+        int x = 10;
+        ++x;
+
+    }
+    catch (const tks::Exception& e) {
+        this->LogError(e);
+    }
 }

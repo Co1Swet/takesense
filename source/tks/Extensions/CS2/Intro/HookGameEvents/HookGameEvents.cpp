@@ -7,6 +7,7 @@
 
 enum class CS2GameEventID :int {
     player_hurt = 16,
+    round_start = 47,
     round_end = 48,
     round_freeze_end = 51,
     player_death = 53,
@@ -18,6 +19,8 @@ enum class CS2GameEventID :int {
 uint64_t ParseGameEventPre(const CS2GameEventID& event) {
     switch (event) {
     case CS2GameEventID::player_hurt:return "Hook/FireEventClientSide/player_hurt/Pre"_hash;
+    case CS2GameEventID::round_start:return "Hook/FireEventClientSide/round_start/Pre"_hash;
+    case CS2GameEventID::round_end:return "Hook/FireEventClientSide/round_end/Pre"_hash;
     case CS2GameEventID::player_death:return "Hook/FireEventClientSide/player_death/Pre"_hash;
     case CS2GameEventID::player_footstep:return "Hook/FireEventClientSide/player_footstep/Pre"_hash;
     case CS2GameEventID::weapon_fire:return "Hook/FireEventClientSide/weapon_fire/Pre"_hash;
@@ -61,7 +64,7 @@ tks::Hook::Then HookGameEvents::OnPre(CS2::CGameEvent* event) {
     auto id = event->GetID();
 #ifdef _DEBUG
     auto name = event->GetEventName();
-    if (std::string_view(name) == "round_end") {
+    if (std::string_view(name) == "round_start") {
         int x = 0;
         ++x;
     }
