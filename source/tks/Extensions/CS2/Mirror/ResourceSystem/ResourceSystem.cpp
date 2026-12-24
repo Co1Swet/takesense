@@ -1,6 +1,6 @@
 #include "ResourceSystem.hpp"
 #include <tks/ThirdParty/cs2_dumper/interfaces.hpp>
-#include <CS2Math/MurmurHash/MurmurHash.hpp>
+#include <CS2Math/MurmurHash.hpp>
 
 bool ResourceSystem::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/resourcesystem.dll", [](tks::Message& msg) {

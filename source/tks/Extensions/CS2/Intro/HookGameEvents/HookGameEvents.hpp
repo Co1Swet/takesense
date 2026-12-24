@@ -18,8 +18,8 @@ namespace CS2 {
         virtual void unk005() = 0;
         virtual void unk006() = 0;
         virtual int GetInt(const CKV3MemberName&) = 0;
-        virtual uint64_t GetUint64(const CKV3MemberName& keySymbol) = 0;
-        virtual void unk009() = 0;
+        virtual uint64_t GetUint64(const CKV3MemberName&) = 0;
+        virtual float GetFloat(const CKV3MemberName&) = 0;
         virtual const char* GetString(const CKV3MemberName&) = 0;
         virtual void unk011() = 0;
         virtual void unk012() = 0;

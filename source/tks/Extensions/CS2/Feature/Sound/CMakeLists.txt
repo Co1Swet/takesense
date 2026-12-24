@@ -6,6 +6,7 @@ add_library(CS2Sound STATIC
     ReShowSpeaker/ReShowSpeaker.cpp
     ThrowableVoiceFix/ThrowableVoiceFix.cpp
     Sounds.cpp
+    ThrowableSoundFix/ThrowableSoundFix.cpp
 )
 target_link_libraries(CS2Sound PUBLIC
     CS2Support

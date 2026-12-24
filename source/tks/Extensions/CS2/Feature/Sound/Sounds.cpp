@@ -6,6 +6,7 @@
 #include "HitSoundFix/HitSoundFix.hpp"
 #include "SoundCircleFix/SoundCircleFix.hpp"
 #include "ThrowableVoiceFix/ThrowableVoiceFix.hpp"
+#include "ThrowableSoundFix/ThrowableSoundFix.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -17,6 +18,7 @@ tks::Framework::ModuleManager& CreateCS2SoundModules(tks::Framework::ModuleManag
         | CreateModule<HitSoundFix>
         | CreateModule<SoundCircleFix>
         | CreateModule<ThrowableVoiceFix>
+        | CreateModule<ThrowableSoundFix>
         ;
     return manager;
 }

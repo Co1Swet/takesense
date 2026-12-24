@@ -217,6 +217,7 @@ SoundCircleFix.enable: true
 ThrowableVoiceFix.showWindow: false
 ThrowableVoiceFix.enable: true
 ThrowableVoiceFix.hideRaw: true
+ThrowableSoundFix.showWindow: false
 DemoSystem.showWindow: false
 DemoFiles.showWindow: false
 DemoAnalyzer.showWindow: false

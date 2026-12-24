@@ -13,6 +13,7 @@ enum class CS2GameEventID :int {
     player_death = 53,
     player_footstep = 54,
     weapon_fire = 160,
+    flashbang_detonate = 190,
     player_blind = 203
 };
 
@@ -36,6 +37,7 @@ uint64_t ParseGameEventPost(const CS2GameEventID& event) {
     case CS2GameEventID::player_death:return "Hook/FireEventClientSide/player_death/Post"_hash;
     case CS2GameEventID::player_footstep:return "Hook/FireEventClientSide/player_footstep/Post"_hash;
     case CS2GameEventID::weapon_fire:return "Hook/FireEventClientSide/weapon_fire/Post"_hash;
+    case CS2GameEventID::flashbang_detonate:return "Hook/FireEventClientSide/flashbang_detonate/Post"_hash;
     case CS2GameEventID::player_blind:return "Hook/FireEventClientSide/player_blind/Post"_hash;
     default:return 0;
     }
@@ -64,7 +66,7 @@ tks::Hook::Then HookGameEvents::OnPre(CS2::CGameEvent* event) {
     auto id = event->GetID();
 #ifdef _DEBUG
     auto name = event->GetEventName();
-    if (std::string_view(name) == "round_start") {
+    if (std::string_view(name) == "flashbang_detonate") {
         int x = 0;
         ++x;
     }
