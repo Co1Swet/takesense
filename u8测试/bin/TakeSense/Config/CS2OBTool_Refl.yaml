@@ -53,6 +53,7 @@ CCStrike15ItemSystem.showWindow: false
 CSInventoryManager.showWindow: false
 ResponseSystemMgr.showWindow: false
 Physics.showWindow: false
+CS2Sound.showWindow: false
 ClientPanorama.showWindow: false
 DamageRecorder.showWindow: false
 ImGuiBinder.showWindow: false

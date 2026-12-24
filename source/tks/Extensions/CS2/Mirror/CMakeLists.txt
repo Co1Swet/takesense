@@ -12,5 +12,6 @@ add_library(CS2Mirror STATIC
     ResponseSystemMgr/ResponseSystemMgr.cpp
     Mirrors.cpp
     Physics/Physics.cpp
+    CS2Sound/CS2Sound.cpp
 )
 target_link_libraries(CS2Mirror PUBLIC CS2Intro)

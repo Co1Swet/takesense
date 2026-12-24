@@ -1,13 +1,14 @@
 #pragma once
 #include <Intro/CSModuleBase.hpp>
+#include <Intro/HookGameEvents/HookGameEvents.hpp>
 #include <Mirror/CSInventoryManager/CSInventoryManager.hpp>
 #include <Mirror/ResponseSystemMgr/ResponseSystemMgr.hpp>
-#include <Feature/Sound/HitSoundFix/HitSoundFix.hpp>
+#include <Mirror/CS2Sound/CS2Sound.hpp>
 
 class ThrowableVoiceFix final :public CSModule<ThrowableVoiceFix> {
     CSInventoryManager* pCSInventoryManager = nullptr;
     ResponseSystemMgr* pResponseSystemMgr = nullptr;
-    CS2::PlayEntitySound_t pPlayEntitySound = nullptr;
+    CS2Sound* pCS2Sound = nullptr;
 
     std::unique_ptr<tks::Hook> hkPos_OnCMsgSosStartSoundEvent_AcquiredLock = nullptr;
 

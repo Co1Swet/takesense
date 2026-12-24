@@ -4,11 +4,7 @@
 #include <Mirror/CS2Hash/CS2Hash.hpp>
 
 bool HitSoundFix::Init() {
-    this->SubscribeSync("Hook/LoadLibraryExW/client.dll", [](tks::Message& msg) {
-        auto pFunc = ins->CS2->client.GetTextRegion().FindRegion(CS2::Signatures::Sound::PlayEntitySound);
-        if (!pFunc.IsValid())tks::ErrorTerminate("无法找到 PlayEntitySount 函数的签名！");
-        ins->pPlayEntitySound = std::bit_cast<CS2::PlayEntitySound_t>(pFunc.Data());
-        });
+    this->pCS2Sound = this->FindModule<CS2Sound>();
 
     this->SubscribeSync("Hook/FireEventClientSide/player_hurt/Pre", [](tks::Message& msg) {
         auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
@@ -76,7 +72,7 @@ void HitSoundFix::HandleOnPlayerHurt(CS2::CGameEvent* event) {
     auto soundName = PraseSoundName();
 
     if (soundName) {
-        this->pPlayEntitySound(pVictimPawn, nullptr, soundName);
+        this->pCS2Sound->PlayEntitySound(pVictimPawn, nullptr, soundName);
     }
 
     return;
@@ -122,7 +118,7 @@ void HitSoundFix::HandleOnPlayerDeath(CS2::CGameEvent* event) {
     auto soundName = PraseSoundName();
 
     if (soundName) {
-        this->pPlayEntitySound(pVictimPawn, nullptr, soundName);
+        this->pCS2Sound->PlayEntitySound(pVictimPawn, nullptr, soundName);
     }
-    this->pPlayEntitySound(pVictimPawn, nullptr, "UI.KillCard.1");
+    this->pCS2Sound->PlayEntitySound(pVictimPawn, nullptr, "UI.KillCard.1");
 }

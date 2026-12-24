@@ -12,6 +12,7 @@
 #include "CSInventoryManager/CSInventoryManager.hpp"
 #include "ResponseSystemMgr/ResponseSystemMgr.hpp"
 #include "Physics/Physics.hpp"
+#include "CS2Sound/CS2Sound.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -29,6 +30,7 @@ tks::Framework::ModuleManager& CreateCS2MirrorModules(tks::Framework::ModuleMana
         | CreateModule<CSInventoryManager>
         | CreateModule<ResponseSystemMgr>
         | CreateModule<Physics>
+        | CreateModule<CS2Sound>
         ;
     return manager;
 }
