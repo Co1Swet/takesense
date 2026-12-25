@@ -31,25 +31,21 @@ bool HitSoundFix::Init() {
 
 void HitSoundFix::HandleOnPlayerHurt(CS2::CGameEvent* event) {
     if (this->CS2View->GetCameraLeavePlayerState())return;
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName hitgroup{ this->CS2Hashs->hitgroup, -1, nullptr };
-    static CS2::CKV3MemberName health{ this->CS2Hashs->health, -1, nullptr };
 
     auto pOBingPawn = this->CS2Entitys->TryGetObservingPawn();
     if (!pOBingPawn)return;
 
-    auto pAttackerPawn = event->GetPlayerPawn(attacker);
+    auto pAttackerPawn = event->GetPlayerPawn(CS2::GameEventKey::attacker);
     if (pOBingPawn != pAttackerPawn)return;
 
-    auto pVictimPawn = event->GetPlayerPawn(userid);
+    auto pVictimPawn = event->GetPlayerPawn(CS2::GameEventKey::userid);
     auto pCCSPlayer_ItemServices = static_cast<CS2::CCSPlayer_ItemServices*>(tks::MRead(pVictimPawn->m_pItemServices()));
 
-    auto hitgroupValue = event->GetInt(hitgroup);
+    auto hitgroupValue = event->GetInt(CS2::GameEventKey::hitgroup);
     bool hasHelmet = tks::MRead(pVictimPawn->m_bPrevHelmet());
     auto armorValue = tks::MRead(pVictimPawn->m_ArmorValue());
 
-    if (event->GetInt(health) == 0)return;
+    if (event->GetInt(CS2::GameEventKey::health) == 0)return;
     
     auto PraseSoundName = [&]()->const char* {
         if (hitgroupValue == 0)return nullptr;
@@ -80,20 +76,17 @@ void HitSoundFix::HandleOnPlayerHurt(CS2::CGameEvent* event) {
 
 void HitSoundFix::HandleOnPlayerDeath(CS2::CGameEvent* event) {
     if (this->CS2View->GetCameraLeavePlayerState())return;
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName hitgroup{ this->CS2Hashs->hitgroup, -1, nullptr };
 
     auto pOBingPawn = this->CS2Entitys->TryGetObservingPawn();
     if (!pOBingPawn)return;
 
-    auto pAttackerPawn = event->GetPlayerPawn(attacker);
+    auto pAttackerPawn = event->GetPlayerPawn(CS2::GameEventKey::attacker);
     if (pOBingPawn != pAttackerPawn)return;
 
-    auto pVictimPawn = event->GetPlayerPawn(userid);
+    auto pVictimPawn = event->GetPlayerPawn(CS2::GameEventKey::userid);
     auto pCCSPlayer_ItemServices = static_cast<CS2::CCSPlayer_ItemServices*>(tks::MRead(pVictimPawn->m_pItemServices()));
 
-    auto hitgroupValue = event->GetInt(hitgroup);
+    auto hitgroupValue = event->GetInt(CS2::GameEventKey::hitgroup);
     bool hasHelmet = tks::MRead(pVictimPawn->m_bPrevHelmet());
     auto armorValue = tks::MRead(pVictimPawn->m_ArmorValue());
 

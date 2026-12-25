@@ -93,20 +93,18 @@ bool ThrowableTextFix::Init() {
 }
 void ThrowableTextFix::OnWeaponFire(CS2::CGameEvent* pEvent) {
     if (this->enable.load() == false)return;
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName weapon{ this->CS2Hashs->weapon, -1, nullptr };
 
-    auto pWeaponName = pEvent->GetString(weapon);
+    auto pWeaponName = pEvent->GetString(CS2::GameEventKey::weapon);
     if (!pWeaponName || pWeaponName[0] == '\0') {
         this->LogWarning("无武器的weapon_fire事件，已丢弃");
         return;
     }
-    auto pThrower = pEvent->GetPlayerController(userid);
+    auto pThrower = pEvent->GetPlayerController(CS2::GameEventKey::userid);
     if (!pThrower)return;
     auto pOBing = this->CS2Entitys->TryGetObservingPawn();
     if (pOBing && tks::MRead(pOBing->m_iTeamNum()) != tks::MRead(pThrower->m_iTeamNum()))return;
     auto name = pThrower->GetPlayerName();
-    auto pThrowerPawn = pEvent->GetPlayerPawn(userid);
+    auto pThrowerPawn = pEvent->GetPlayerPawn(CS2::GameEventKey::userid);
     if (!pThrowerPawn)return;
 
     auto* pStaticWeapon = CS2::FindWeapon(pWeaponName);

@@ -1,10 +1,10 @@
 #include "ThrowableSoundFix.hpp"
 #include <CS2Math/MurmurHash.hpp>
 
-constexpr auto kLong = CS2::HashControlName("control.deafenLong");
-constexpr auto kMedium = CS2::HashControlName("control.deafenMedium");
-constexpr auto kShort = CS2::HashControlName("control.deafenShort");
-constexpr auto kHE = CS2::HashControlName("control.deafenHE");
+constexpr auto kLong = CS2::WrapHash("control.deafenLong");
+constexpr auto kMedium = CS2::WrapHash("control.deafenMedium");
+constexpr auto kShort = CS2::WrapHash("control.deafenShort");
+constexpr auto kHE = CS2::WrapHash("control.deafenHE");
 static_assert(kLong == 0xf339fbbbu);
 
 bool ThrowableSoundFix::Init() {
@@ -20,12 +20,11 @@ bool ThrowableSoundFix::Init() {
 
 void ThrowableSoundFix::On_flashbang_detonate(CS2::CGameEvent* pEvent) {
 
-    CS2::CKV3MemberName kX{ CS2::WrapHash("x"),-1,nullptr };
-    CS2::CKV3MemberName kY{ CS2::WrapHash("y"),-1,nullptr };
-    CS2::CKV3MemberName kZ{ CS2::WrapHash("z"),-1,nullptr };
-    auto x = pEvent->GetFloat(kX);
-    auto y = pEvent->GetFloat(kY);
-    auto z = pEvent->GetFloat(kZ);
+    auto x = pEvent->GetFloat(CS2::GameEventKey::x);
+    auto y = pEvent->GetFloat(CS2::GameEventKey::y);
+    auto z = pEvent->GetFloat(CS2::GameEventKey::z);
+
+    auto pF = (void*)IVClass::Assume(pEvent)->GetVFuncPtr(9);
 
     this->pCS2Sound->StartSoundEventByName("Flashbang.Ring.Long");
     this->pCS2Sound->GetSoundSystem()->ApplyAudioParameterByHash(kLong);

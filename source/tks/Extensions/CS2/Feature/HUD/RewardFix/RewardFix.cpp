@@ -55,13 +55,9 @@ bool RewardFix::Init() {
 }
 
 void RewardFix::OnPlayerDeath(CS2::CGameEvent* pEvent) {
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName kItemId{ this->CS2Hashs->weapon_itemid,     -1, nullptr };
-    static CS2::CKV3MemberName kFaux{ this->CS2Hashs->weapon_fauxitemid, -1, nullptr };
-
     auto pOBing = this->CS2Entitys->TryGetObservingPawn();
     if (!pOBing)return;
-    auto pAttacker = pEvent->GetPlayerPawn(attacker);
+    auto pAttacker = pEvent->GetPlayerPawn(CS2::GameEventKey::attacker);
     if (pAttacker != pOBing)return;
 
     auto fallback = [&]()->void {
@@ -70,10 +66,10 @@ void RewardFix::OnPlayerDeath(CS2::CGameEvent* pEvent) {
         return this->pFunc_EmitChatMsgParams(nullptr, &chat);
         };
 
-    const char* s = pEvent->GetString(kItemId);
+    const char* s = pEvent->GetString(CS2::GameEventKey::weapon_itemid);
     uint64_t id = s ? strtoull(s, nullptr, 10) : 0;
     if (!id) {
-        const char* f = pEvent->GetString(kFaux);
+        const char* f = pEvent->GetString(CS2::GameEventKey::weapon_fauxitemid);
         id = f ? strtoull(f, nullptr, 10) : 0;
     }
     if (!id)return fallback();
@@ -111,8 +107,7 @@ void RewardFix::OnRoundEnd(CS2::CGameEvent* pEvent) {
         auto pPawn = this->CS2Entitys->TryGetObservingPawn();
         if (!pPawn)return;
         auto team = tks::MRead(pPawn->m_iTeamNum());
-        static CS2::CKV3MemberName kReason{ this->CS2Hashs->reason, -1, nullptr };
-        auto reason = static_cast<CS2::RoundEndReason>(pEvent->GetInt(kReason));
+        auto reason = static_cast<CS2::RoundEndReason>(pEvent->GetInt(CS2::GameEventKey::reason));
         if (team == CS2::ui8TeamNum::CT) {
             this->CT(reason);
         }

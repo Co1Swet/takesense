@@ -18,35 +18,21 @@ bool HSI::Init() {
 }
 
 void HSI::OnDeathEvent(CS2::CGameEvent* event) {
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName assister{ this->CS2Hashs->assister, -1, nullptr };
-
-    static CS2::CKV3MemberName assistedflash{ CS2Hashs->assistedflash, -1, nullptr };
-    static CS2::CKV3MemberName weapon{ CS2Hashs->weapon, -1, nullptr };
-    static CS2::CKV3MemberName headshot{ CS2Hashs->headshot, -1, nullptr };
-    static CS2::CKV3MemberName penetrated{ CS2Hashs->penetrated, -1, nullptr };
-    static CS2::CKV3MemberName noscope{ CS2Hashs->noscope, -1, nullptr };
-    static CS2::CKV3MemberName thrusmoke{ CS2Hashs->thrusmoke, -1, nullptr };
-    static CS2::CKV3MemberName attackerblind{ CS2Hashs->attackerblind, -1, nullptr };
-    static CS2::CKV3MemberName attackerinair{ CS2Hashs->attackerinair, -1, nullptr };
-
-    // 读取并填充结构体
     KillEvent kEvent;
-    kEvent.assistedflash = event->GetInt(assistedflash);
-    kEvent.headshot = event->GetInt(headshot);
-    kEvent.penetrated = event->GetInt(penetrated);
-    kEvent.noscope = event->GetInt(noscope);
-    kEvent.thrusmoke = event->GetInt(thrusmoke);
-    kEvent.attackerblind = event->GetInt(attackerblind);
-    kEvent.attackerinair = event->GetInt(attackerinair);
-    const char* weaponStr = event->GetString(weapon);
+    kEvent.assistedflash = event->GetInt(CS2::GameEventKey::assistedflash);
+    kEvent.headshot = event->GetInt(CS2::GameEventKey::headshot);
+    kEvent.penetrated = event->GetInt(CS2::GameEventKey::penetrated);
+    kEvent.noscope = event->GetInt(CS2::GameEventKey::noscope);
+    kEvent.thrusmoke = event->GetInt(CS2::GameEventKey::thrusmoke);
+    kEvent.attackerblind = event->GetInt(CS2::GameEventKey::attackerblind);
+    kEvent.attackerinair = event->GetInt(CS2::GameEventKey::attackerinair);
+    const char* weaponStr = event->GetString(CS2::GameEventKey::weapon);
     kEvent.weapon = weaponStr ? weaponStr : "";
 
     try {
-        auto pAttacker = event->GetPlayerController(attacker);
-        auto pVictim = event->GetPlayerController(userid);
-        auto pAssister = event->GetPlayerController(assister);
+        auto pAttacker = event->GetPlayerController(CS2::GameEventKey::attacker);
+        auto pVictim = event->GetPlayerController(CS2::GameEventKey::userid);
+        auto pAssister = event->GetPlayerController(CS2::GameEventKey::assister);
 
         if (pAttacker) {
             kEvent.attacker = tks::MRead(pAttacker->m_steamID());

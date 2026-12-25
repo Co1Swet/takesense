@@ -111,8 +111,7 @@ tks::Hook::Then DeathFix::OnPos_OnThink_GetPlayerPawn(RegContext* ctx) {
     return tks::Hook::Then::Continue;
 }
 void DeathFix::OnPlayerDeath(CS2::CGameEvent* pEvent) {
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    auto pPawn = pEvent->GetPlayerPawn(userid);
+    auto pPawn = pEvent->GetPlayerPawn(CS2::GameEventKey::userid);
     auto pOBing = this->CS2Entitys->TryGetObservingPawn();
     if (pPawn != pOBing)return;
     this->needShowAndTick = this->CS2Time->GetDemoTick();

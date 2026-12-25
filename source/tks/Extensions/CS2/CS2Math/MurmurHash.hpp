@@ -91,12 +91,7 @@ namespace CS2 {
         return h;
     }
 
-    constexpr uint32_t HashControlName(std::string_view s) noexcept {
-        return Murmurhash2Lower(s.data(), static_cast<int>(s.size()), kHashSeedPi);
-    }
-
     consteval uint32_t WrapHash(std::string_view s) noexcept {
-        return CS2::Murmurhash2Lower(s.data(), static_cast<int>(s.size()),
-            static_cast<uint32_t>(s.size()) ^ CS2::kHashSeedPi);
+        return CS2::Murmurhash2Lower(s.data(), static_cast<int>(s.size()), CS2::kHashSeedPi);
     }
 }

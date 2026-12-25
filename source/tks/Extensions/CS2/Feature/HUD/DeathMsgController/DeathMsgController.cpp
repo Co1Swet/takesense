@@ -149,10 +149,6 @@ void DeathMsgController::ProcessMsg(tks::Message& msg) {
 }
 
 bool DeathMsgController::ShouldShow(CS2::CGameEvent* pEvent) {
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName assister{ this->CS2Hashs->assister, -1, nullptr };
-
     try {
         auto inWhitelist = [&](const CS2::CKV3MemberName& key) -> bool {
             auto pCtrl = pEvent->GetPlayerController(key);
@@ -163,9 +159,9 @@ bool DeathMsgController::ShouldShow(CS2::CGameEvent* pEvent) {
             return this->whitelist.contains(uid);
         };
 
-        if (this->bMatchAttacker.load(std::memory_order_acquire) && inWhitelist(attacker)) return true;
-        if (this->bMatchVictim.load(std::memory_order_acquire) && inWhitelist(userid)) return true;
-        if (this->bMatchAssister.load(std::memory_order_acquire) && inWhitelist(assister)) return true;
+        if (this->bMatchAttacker.load(std::memory_order_acquire) && inWhitelist(CS2::GameEventKey::attacker)) return true;
+        if (this->bMatchVictim.load(std::memory_order_acquire) && inWhitelist(CS2::GameEventKey::userid)) return true;
+        if (this->bMatchAssister.load(std::memory_order_acquire) && inWhitelist(CS2::GameEventKey::assister)) return true;
         return false;
     }
     catch (const tks::Exception& e) {

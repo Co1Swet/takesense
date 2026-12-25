@@ -25,32 +25,25 @@ bool DamageRecorder::Init() {
 void DamageRecorder::HandleOnPlayerHurt(tks::Message& msg) {
     auto&& [pEvent] = msg.Access<CS2::CGameEvent*>();
 
-    static CS2::CKV3MemberName attacker{ this->CS2Hashs->attacker, -1, nullptr };
-    static CS2::CKV3MemberName userid{ this->CS2Hashs->userid, -1, nullptr };
-    static CS2::CKV3MemberName hitgroup{ this->CS2Hashs->hitgroup, -1, nullptr };
-    static CS2::CKV3MemberName health{ this->CS2Hashs->health, -1, nullptr };
-    static CS2::CKV3MemberName damage{ this->CS2Hashs->dmg_health, -1, nullptr };
-    static CS2::CKV3MemberName weapon{ this->CS2Hashs->weapon, -1, nullptr };
-
     auto pGameRules = this->CS2->client.dwGameRules();
     auto round = pGameRules->m_nRoundStartCount;
 
-    auto pAttackerController = pEvent->GetPlayerController(attacker);
+    auto pAttackerController = pEvent->GetPlayerController(CS2::GameEventKey::attacker);
     if (!pAttackerController) return;
 
-    auto pVictimController = pEvent->GetPlayerController(userid);
+    auto pVictimController = pEvent->GetPlayerController(CS2::GameEventKey::userid);
 
     auto attackerId = tks::MRead(pAttackerController->m_steamID());
     auto oID = this->CS2Entitys->TryGetObservingSteam64UID();
     auto victimId = tks::MRead(pVictimController->m_steamID());
 
-    auto hitgroupValue = pEvent->GetInt(hitgroup);
-    auto healthValue = pEvent->GetInt(health);
-    auto pVictimPawn = pEvent->GetPlayerPawn(userid);
+    auto hitgroupValue = pEvent->GetInt(CS2::GameEventKey::hitgroup);
+    auto healthValue = pEvent->GetInt(CS2::GameEventKey::health);
+    auto pVictimPawn = pEvent->GetPlayerPawn(CS2::GameEventKey::userid);
     auto preHP = tks::MRead(pVictimPawn->m_iOldHealth());
     auto reallyDamage = preHP - healthValue;
-    auto damageValue = pEvent->GetInt(damage);
-    auto pWeaponName = pEvent->GetString(weapon);
+    auto damageValue = pEvent->GetInt(CS2::GameEventKey::dmg_health);
+    auto pWeaponName = pEvent->GetString(CS2::GameEventKey::weapon);
 
     if (!pWeaponName|| pWeaponName[0] == '\0') {
         this->LogWarning("无武器的player_hurt事件，已丢弃");
