@@ -79,7 +79,7 @@ bool tks::Debugger::Init() {
     this->SendUIRoot(this->GetName(), [](auto&&...) {return ins->Window();});
     this->UIRegisterCallback("UI.SysControl", [](auto&&...) {return ins->DeMe();});
 
-    this->SendTask("Update", "TKSMain", []()->bool {
+    this->SendTask("TKSMain", "Update", []()->bool {
         ins->Update();
         return true;
         });

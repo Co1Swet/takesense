@@ -110,7 +110,7 @@ bool SkyController::Init() {
 
     this->UIRegisterCallback("UI.Sky", [](auto&&...) {return ins->Menu();});
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

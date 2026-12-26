@@ -113,7 +113,7 @@ bool GlowController::Init() {
         ins->RegisterAttachHook(ins->hkSetGlowColor, "SetGlowColor");
         });
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

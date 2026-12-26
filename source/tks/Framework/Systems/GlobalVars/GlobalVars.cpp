@@ -6,7 +6,7 @@
 
 bool tks::GlobalVars::Init() {
 
-    this->SendTask("Main", "TKSMain", []()->bool {
+    this->SendTask("TKSMain", "Main", []()->bool {
         ins->Main();
         return true;
         });

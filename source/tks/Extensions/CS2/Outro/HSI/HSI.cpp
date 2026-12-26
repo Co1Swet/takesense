@@ -9,7 +9,7 @@ bool HSI::Init() {
         ins->OnDeathEvent(pEvent);
         });
 
-    this->SendTask("Main", "CSControl", []() {
+    this->SendTask("CSControl", "Main", []() {
         ins->Main();
         return true;
         });

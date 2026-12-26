@@ -32,7 +32,7 @@ tks::Hook::Then HookDemo::OnCmdPlayDemo(tks::Hook* hk, RegContext* ctx) {
     if (this->CS2Time->IsPlayingDemo()) {
         this->AsyncCommand("disconnect");
         std::string cmdCopy = cmd->pRawString;
-        this->SendTask("AsyncPlayDemo", "CSControl", [asyncCmd = std::move(cmdCopy)]()mutable {
+        this->SendTask("CSControl", "AsyncPlayDemo", [asyncCmd = std::move(cmdCopy)]()mutable {
             if (ins->CS2Time->IsPlayingDemo())return true;
             ins->AsyncCommand(std::move(asyncCmd));
             return false;

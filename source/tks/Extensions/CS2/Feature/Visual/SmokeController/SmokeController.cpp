@@ -75,7 +75,7 @@ bool SmokeController::Init() {
             }) | value_or_throw;
         ins->RegisterAttachHook(ins->hkSetSmokeProps, "SetSmokeProps");
 
-        ins->SendTask("Update", "CSControl", []() {
+        ins->SendTask("CSControl", "Update", []() {
             ins->Update();
             return true;
             });

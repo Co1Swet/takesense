@@ -128,7 +128,7 @@ bool TrailsController::Init() {
         .SubscribeAsync<void>("Trails/ClearAll")
         .SubscribeAsync<float, float, float>("Trails/Prop");
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

@@ -59,7 +59,7 @@ bool MediaRecorder::Init() {
         .SubscribeAsync("Media/Record/Stop")
         ;
 
-    this->SendTask("Main", "AVEncoding", []() {
+    this->SendTask("AVEncoding", "Main", []() {
         ins->Main();
         return true;
         });

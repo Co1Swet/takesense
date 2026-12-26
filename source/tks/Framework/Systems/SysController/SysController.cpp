@@ -41,7 +41,7 @@ bool SysController::Init() {
 
     this->SendUIRoot(this->GetName(), [](auto uico, auto&&...) {return ins->Window(uico);});
 
-    this->SendTask("Main", "TKSMain", []()->bool {
+    this->SendTask("TKSMain", "Main", []()->bool {
         ins->Main();
         return true;
         });

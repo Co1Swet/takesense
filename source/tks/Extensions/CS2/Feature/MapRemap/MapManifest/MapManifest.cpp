@@ -38,7 +38,7 @@ bool MapManifest::Init() {
         ins->RegisterAttachHook(ins->hkPos_Log_Failedloading, "Pos_Log_Failedloading");
         });
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

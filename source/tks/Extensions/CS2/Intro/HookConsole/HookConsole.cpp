@@ -47,7 +47,7 @@ bool HookConsole::Init() {
         }
         });
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

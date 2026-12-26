@@ -17,7 +17,7 @@ bool CS2Wrapper::Init() {
         ins->resourcesystem = tks::Memory::DllModule(L"resourcesystem.dll");
         });
 
-    this->SendTask("Update", "CSControl", []()->bool {
+    this->SendTask("CSControl", "Update", []()->bool {
         ins->Update();
         return true;
         });
@@ -47,7 +47,7 @@ void CS2Wrapper::OnClientLoad(tks::Message& msg) {
     ) | value_or_throw;
     this->RegisterAttachHook(this->hkSource2Client002_Init, "Source2Client002::Init");
 
-    this->SendTask("Main", "CSControl", []()->bool {
+    this->SendTask("CSControl", "Main", []()->bool {
         try {// 获取CS2全局变量
             ins->CSGlobalVars = tks::MRead<CCSGlobalVars*>(ins->client.GetBaseAddress() + cs2_dumper::offsets::client_dll::dwGlobalVars);
         }

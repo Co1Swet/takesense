@@ -33,7 +33,7 @@ bool tks::VarReflSystem::Init() {
             ins->reflVars.size(), ins->successCount));
         });
 
-    this->SendTask("Update", "TKSMain", []() {
+    this->SendTask("TKSMain", "Update", []() {
         ins->Update();
         return true;
         });

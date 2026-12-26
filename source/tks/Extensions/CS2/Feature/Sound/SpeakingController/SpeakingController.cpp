@@ -23,7 +23,7 @@ bool SpeakingController::Init() {
 
     this->UIRegisterCallback("UI.Sound", [](auto&&...) {return ins->Menu();});
 
-    this->SendTask("Main", "CSControl", []() {
+    this->SendTask("CSControl", "Main", []() {
         try {
             ins->Main();
         }

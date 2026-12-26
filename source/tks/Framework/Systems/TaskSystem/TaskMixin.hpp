@@ -18,14 +18,14 @@ namespace tks {
                 });
         }
 
-        void SendTask(std::string&& name, std::string&& targetWorker, std::function<bool()>&& Do) {
+        void SendTask(std::string&& targetWorker, std::string&& name, std::function<bool()>&& Do) {
             auto fullName = std::format("{}::{}", This()->GetName(), std::move(name));
-            This()->LogInfo(I18n("module.send_task", fullName, targetWorker));
+            This()->LogInfo(std::format("向 {} 发送任务 {}", targetWorker, fullName));
             auto [msg, rp] = tks::Message::Create<tks::Task>("Task/Create"_hash,
                 std::move(fullName), std::move(targetWorker), std::move(Do));
             This()->PublishAsync(std::move(msg));
         }
-        void ImCreateTask(std::string&& name, std::string&& targetWorker, std::function<bool()>&& Do) {
+        void ImCreateTask(std::string&& targetWorker, std::string&& name, std::function<bool()>&& Do) {
             auto fullName = std::format("{}::{}", This()->GetName(), std::move(name));
             tks::Task task(std::move(fullName), std::move(targetWorker), std::move(Do));
             this->pTaskSys->HandleAddTask(std::move(task));

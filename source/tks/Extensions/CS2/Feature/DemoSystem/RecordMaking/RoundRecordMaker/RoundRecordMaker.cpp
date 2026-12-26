@@ -13,7 +13,7 @@ bool RoundRecordMaker::Init() {
         .SubscribeAsync<int>("Demo/Record/Commit/Round")
         ;
 
-    this->SendTask("Update", "DemoSys", []() {
+    this->SendTask("DemoSys", "Update", []() {
         ins->Update();
         return true;
         });

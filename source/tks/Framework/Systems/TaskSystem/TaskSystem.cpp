@@ -69,12 +69,12 @@ bool tks::TaskSystem::Init() {
 
     this->pMessageManager = this->FindModule<MessageManager>();
 
-    this->ImCreateTask("Update", "TKSMain", []() {
+    this->ImCreateTask("TKSMain", "Update", []() {
         ins->Update();
         return true;
         });
 
-    this->ImCreateTask("CreateFor->MessageManager::HandleDispatch", "Messaging", []() {
+    this->ImCreateTask("Messaging", "CreateFor->MessageManager::HandleDispatch", []() {
         ins->pMessageManager->dispatchEnable.store(true, std::memory_order_release);
         if (ins->pMessageManager->HandleDispatch())return true;
         ins->pMessageManager->LogWarning("消息派发终止！");

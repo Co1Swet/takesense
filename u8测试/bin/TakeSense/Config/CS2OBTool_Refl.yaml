@@ -22,7 +22,7 @@ WebSocketManager.showWindow: false
 SysController.showWindow: false
 DLLLoadDispatcher.showWindow: false
 FileRedirector.showWindow: false
-TimeLiner.showWindow: false
+TimeLiner.showWindow: true
 FlowClock.showWindow: false
 TimeMarkerManager.showWindow: false
 ShaderCompiler.showWindow: false
@@ -218,6 +218,7 @@ ThrowableVoiceFix.showWindow: false
 ThrowableVoiceFix.enable: true
 ThrowableVoiceFix.hideRaw: true
 ThrowableSoundFix.showWindow: false
+ThrowableSoundFix.enable: true
 DemoSystem.showWindow: false
 DemoFiles.showWindow: false
 DemoAnalyzer.showWindow: false

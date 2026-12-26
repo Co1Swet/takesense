@@ -41,12 +41,12 @@ bool WebSocketManager::Init() {
             ins->trans[type] = meta.makingHandler;
         }
 
-        ins->SendTask("Update", "TKSMain", []() {
+        ins->SendTask("TKSMain", "Update", []() {
             ins->Update();
             return true;
             });
 
-        ins->SendTask("server::run", "Web", []() {
+        ins->SendTask("Web", "server::run", []() {
             try {
                 if (!ins->pGlobalVars->SystemReady.load()) {
                     std::this_thread::sleep_for(std::chrono::milliseconds(1));

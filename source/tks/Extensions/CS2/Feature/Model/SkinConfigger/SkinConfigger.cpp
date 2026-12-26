@@ -16,7 +16,7 @@ bool SkinConfigger::Init() {
         .SubscribeAsyncEx<Steam64UID, float>("SkinChange/Wear/Set")
         ;
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

@@ -71,7 +71,7 @@ bool NameController::Init() {
             }) | value_or_throw;
         ins->RegisterAttachHook(ins->hkGetPlayerName, "GetPlayerName");
 
-        ins->SendTask("Update", "CSControl", []() {
+        ins->SendTask("CSControl", "Update", []() {
             ins->Update();
             return true;
             });

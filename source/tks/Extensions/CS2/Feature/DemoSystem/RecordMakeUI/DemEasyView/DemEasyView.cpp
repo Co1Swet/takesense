@@ -75,7 +75,7 @@ bool DemEasyView::Init() {
         .SubscribeAsyncEx<Steam64UID>("Demo/SetLocalSteam")
         ;
 
-    this->SendTask("Update", "DemoSys", []() {
+    this->SendTask("DemoSys", "Update", []() {
         ins->Update();
         return true;
         });

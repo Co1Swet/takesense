@@ -35,7 +35,7 @@ bool PassRecordMaker::Init() {
         }
     }
 
-    this->SendTask("Update", "DemoSys", []() {
+    this->SendTask("DemoSys", "Update", []() {
         ins->Update();
         return true;
         });

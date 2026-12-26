@@ -19,7 +19,7 @@ bool RecordTaskConfiger::Init() {
 
     this->UIRegisterCallback("UI.Demos", [](auto&&...) {return ins->Window();});
 
-    this->SendTask("Update", "DemoSys", []()->bool {
+    this->SendTask("DemoSys", "Update", []()->bool {
         ins->Update();
         return true;
         });

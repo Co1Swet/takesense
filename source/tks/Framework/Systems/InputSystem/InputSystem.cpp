@@ -4,7 +4,7 @@
 #include <Windows.h>
 
 bool tks::InputSystem::Init() {
-    this->SendTask("UpdateKeysState", "InputSystem", []()->bool {
+    this->SendTask("InputSystem", "UpdateKeysState", []()->bool {
         ins->UpdateKeysState();
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
         return true;

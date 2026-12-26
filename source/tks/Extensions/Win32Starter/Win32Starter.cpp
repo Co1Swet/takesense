@@ -101,7 +101,7 @@ void Win32Starter::Run() {
     }
     this->LogWarning("即将关闭系统");
     this->PublishAsync("System/Stop"_hash);
-    this->SendTask("Stop", "TKSMain", []() {
+    this->SendTask("TKSMain", "Stop", []() {
         ins->pUISystem->HandleUpdate();
         return true;
         });

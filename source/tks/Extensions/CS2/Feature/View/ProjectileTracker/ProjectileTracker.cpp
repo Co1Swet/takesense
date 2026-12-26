@@ -6,7 +6,7 @@ void ProjectileTracker::Menu() {
 }
 
 bool ProjectileTracker::Init() {
-    this->SendTask("Main", "CSControl", []() {
+    this->SendTask("CSControl", "Main", []() {
         ins->Main();
         return true;
         });

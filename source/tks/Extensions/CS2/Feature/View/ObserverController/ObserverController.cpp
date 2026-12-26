@@ -6,7 +6,7 @@ bool ObserverController::Init() {
         .SubscribeAsync<Steam64UID>("Observe/SpecSteam64UID")
         ;
 
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

@@ -18,7 +18,7 @@ bool tks::Logger::Init() {
     this->kWarning = I18n("log.warning");
     this->kError = I18n("log.error");
 
-    this->ImCreateTask("Log", "Loging", []()->bool {
+    this->ImCreateTask("Loging", "Log", []()->bool {
         ins->Log();
         return true;
         });

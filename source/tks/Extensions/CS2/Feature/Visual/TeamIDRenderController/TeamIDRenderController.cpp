@@ -22,7 +22,7 @@ bool TeamIDRenderController::Init() {
         ;
 
     this->UIRegisterCallback("UI.XRay", [](auto&&...) {return ins->Menu();});
-    this->SendTask("Update", "CSControl", []() {
+    this->SendTask("CSControl", "Update", []() {
         ins->Update();
         return true;
         });

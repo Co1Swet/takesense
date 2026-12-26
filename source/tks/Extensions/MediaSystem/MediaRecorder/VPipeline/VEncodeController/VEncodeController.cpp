@@ -26,7 +26,7 @@ bool VEncodeController::Init() {
 
     this->UIRegisterCallback("UI.MediaSys", [](auto uico, auto&&...) {ins->Menu(uico);});
 
-    this->SendTask("Check", "MediaState", []() {
+    this->SendTask("MediaState", "Check", []() {
         auto curSize = ins->bufferVFrames.size_approx();
         ins->bufferSize.store(curSize, std::memory_order_release);
         return true;

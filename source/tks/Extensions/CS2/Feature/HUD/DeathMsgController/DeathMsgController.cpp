@@ -104,7 +104,7 @@ bool DeathMsgController::Init() {
             (ins->hkHudDeathNotice_HandlePlayerDeath->pMaybeRawFunc);
         });
 
-    this->SendTask("Update", "CSControl", []()->bool {
+    this->SendTask("CSControl", "Update", []()->bool {
         ins->Update();
         return true;
         });

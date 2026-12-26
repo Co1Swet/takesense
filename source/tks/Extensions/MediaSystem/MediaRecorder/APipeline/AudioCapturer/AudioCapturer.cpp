@@ -9,7 +9,7 @@ bool AudioCapturer::Init() {
     this->pAEncodeHelper = this->FindModule<AEncodeHelper>();
 
     this->SubscribeSync("Hook/Present/First", [](tks::Message& msg) {
-        ins->SendTask("OnFirstPresent", "AudioCapturer", []() {
+        ins->SendTask("AudioCapturer", "OnFirstPresent", []() {
             ins->OnFirstPresent();
             return false;
             });
@@ -97,7 +97,7 @@ void AudioCapturer::OnFirstPresent() {
         this->wfx->nSamplesPerSec, this->wfx->nChannels, this->wfx->wBitsPerSample));
 
     this->exitFlag.store(false);
-    this->SendTask("Main", "AudioCapturer", []() {
+    this->SendTask("AudioCapturer", "Main", []() {
         if (!ins->exitFlag.load()) {
             ins->Main();
             return true;

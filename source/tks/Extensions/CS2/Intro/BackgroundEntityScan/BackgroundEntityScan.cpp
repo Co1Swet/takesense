@@ -3,7 +3,7 @@
 
 bool BackgroundEntityScan::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/client.dll", [](tks::Message& msg) {
-        ins->SendTask("Main", "CSControl", []() {
+        ins->SendTask("CSControl", "Main", []() {
             try {
                 ins->Main();
             }
