@@ -136,10 +136,14 @@ namespace CS2::Signatures {
 
         inline constexpr tks::Memory::Pattern PlayEntitySound("48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 49 8B E8");
         inline constexpr tks::Memory::Pattern StartSoundEventByName("48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC 80 00 00 00 4C 8B F1");
-        inline constexpr tks::Memory::Pattern Pos_CallGetPawnUpdateCirclePos("48 85 C0 0F 84 ?? ?? 00 00 48 89 6C 24 ?? 48 8D 54 24 ?? 48 89 74 24 ?? 48 8B C8");
-        inline constexpr tks::Memory::Pattern Pos_CallGetPawnMaybeLocalPawnsAsyncSoundEnque("48 3B D8 75 39 0F 28 DE");
-        inline constexpr tks::Memory::Pattern Pos_CallGetPawnMaybeOtherAsyncSoundEnque("48 3B F8 0F 85 ?? ?? ?? ?? 0F 28 DE 40");
-
+        
+        namespace Circle {
+            inline constexpr tks::Memory::Pattern Pos_GetPawnUpdateCirclePos("48 85 C0 0F 84 ?? ?? 00 00 48 89 6C 24 ?? 48 8D 54 24 ?? 48 89 74 24 ?? 48 8B C8");
+            inline constexpr tks::Memory::Pattern Pos_GetPawnForStep("48 3B D8 75 39 0F 28 DE");
+            inline constexpr tks::Memory::Pattern Pos_GetPawnForEvent("48 3B F8 0F 85 ?? ?? ?? ?? 0F 28 DE 40");
+            inline constexpr tks::Memory::Pattern Pos_GetIndex("E8 ?? ?? ?? ?? 40 32 ED 48 8D BB ?? ?? ?? ?? 33 F6 90");
+        }
+        
         inline constexpr tks::Memory::Pattern Func_ProcessVoiceBan("48 63 F8 85 F6 75");
         inline constexpr tks::Memory::Pattern Pos_MovSoundOpSystem001("48 8B 0D ?? ?? ?? ?? 48 83 C1 08 48 8B 01 FF 90 88 00 00 00");
         inline constexpr tks::Memory::Pattern Pos_MovSoundOpGameSystem("48 8B 0D ?? ?? ?? ?? 4C 8D ?? ?? 48 85 C0 48 8D ?? ?? 0F 57 C0");
