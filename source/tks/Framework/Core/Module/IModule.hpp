@@ -7,6 +7,8 @@ namespace tks {
     namespace Framework {
         class Core;
     }
+    template <typename... Args>
+    using umap = std::unordered_map<Args...>;
 
     class IModule {
         IModule(const IModule&) = delete;

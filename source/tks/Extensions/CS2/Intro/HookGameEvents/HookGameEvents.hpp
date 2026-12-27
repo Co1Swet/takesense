@@ -25,7 +25,7 @@ namespace CS2 {
         virtual void unk003() = 0;
         virtual void unk004() = 0;
         virtual void unk005() = 0;
-        virtual void unk006() = 0;
+        virtual bool GetBool(const CKV3MemberName&) = 0;
         virtual int GetInt(const CKV3MemberName&) = 0;
         virtual uint64_t GetUint64(const CKV3MemberName&) = 0;
         virtual float GetFloat(const CKV3MemberName&) = 0;

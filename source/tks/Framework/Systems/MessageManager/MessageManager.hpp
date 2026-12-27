@@ -2,7 +2,6 @@
 #include <tks/Framework/Core/Module/Module.hpp>
 #include <tks/Framework/Common/Cmd.hpp>
 #include "MessageChannel/MessageChannel.hpp"
-#include <unordered_map>
 #include <tks/ThirdParty/queue/blockingconcurrentqueue.h>
 
 // 跨线程安全的消息管理器

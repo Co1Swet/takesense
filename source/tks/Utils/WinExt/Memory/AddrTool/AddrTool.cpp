@@ -1,6 +1,8 @@
 #include "AddrTool.hpp"
 #include <Windows.h>
 #include <Zydis/Zydis.h>
+#include <unordered_map>
+#include <cstring>
 
 tks::Addr::TargetInfo tks::Addr::AnalyseTarget(uint8_t* target) {
     ZydisDecoder decoder;
@@ -92,9 +94,6 @@ void* tks::Addr::TryAlloc(uintptr_t target, size_t size) {
 
     return nullptr;
 }
-
-#include <unordered_map>
-#include <cstring>
 
 std::expected<tks::Memory::Asm::Code, std::string> tks::Addr::FixRelativeInstructions(
     const tks::Memory::Asm::Code& raw_code,

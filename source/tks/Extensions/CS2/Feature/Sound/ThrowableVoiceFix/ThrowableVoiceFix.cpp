@@ -1,7 +1,7 @@
 #include "ThrowableVoiceFix.hpp"
 #include <Game/tree/Econ.hpp>
 #include <Game/StaticWeapons/StaticWeapons.hpp>
-#include <Mirror/CS2Hash/CS2Hash.hpp>
+#include <Feature/Sound/SoundCircleFix/SoundCircleFix.hpp>
 
 static std::unordered_map<uint32_t, bool> info{};
 
@@ -14,6 +14,7 @@ bool ThrowableVoiceFix::Init() {
     this->pCSInventoryManager = this->FindModule<CSInventoryManager>();
     this->pResponseSystemMgr = this->FindModule<ResponseSystemMgr>();
     this->pCS2Sound = this->FindModule<CS2Sound>();
+    this->FindModule<SoundCircleFix>();
 
     this->SubscribeSync("Hook/LoadLibraryExW/client.dll", [](auto&&...) {
         auto in = ins->CS2->client.GetTextRegion()
@@ -41,9 +42,11 @@ bool ThrowableVoiceFix::Init() {
     return true;
 }
 tks::Hook::Then ThrowableVoiceFix::OnMsg(RegContext* ctx) {
+    auto* pMsg = (CS2::SosStartSoundEventMessage*)ctx->rdi;
+    SoundCircleFix::GetInstance().OnMsg(pMsg);
     if (this->hideRaw.load(std::memory_order_acquire) == false)return tks::Hook::Then::Continue;
     auto* pSoundOpSystem = this->pCS2Sound->GetSoundOpSystem();
-    auto* pMsg = (CS2::SosStartSoundEventMessage*)ctx->rdi;
+    
 
     const auto& hash = pMsg->soundeventHash;
     auto it = info.find(hash);
