@@ -7,7 +7,7 @@ VarReflSystem.showWindow: false
 MessageManager.showWindow: false
 UICoordinator.showWindow: false
 UISystem.showWindow: false
-UISystem.ifDrawMid: false
+UISystem.ifDrawMid: true
 TaskSystem.showWindow: false
 Logger.showWindow: false
 Debugger.showWindow: false
@@ -290,9 +290,13 @@ H264Mf.hw_encoding: true
 AVCodecManager.showWindow: false
 AVCodecManager.currentEncoderName: H264Nvenc
 AVCodecManager.encoderFallbackModuleNames: "[\"H264Nvenc\",\"OpenH264Encoder\",\"H264Mf\"]"
+AudioSourceManager.showWindow: false
+AudioSourceManager.currentSourceId: AudioCapturer
 AudioCapturer.showWindow: false
 AEncodeHelper.showWindow: false
 AEncodeHelper.bitRate: 320000
+AEncodeHelper.audioSampleRate: 48000
+AEncodeHelper.audioChannels: 2
 VCD3D11Manager.showWindow: false
 BufferCopier.showWindow: false
 TextureMapper.showWindow: false

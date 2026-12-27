@@ -1,33 +1,43 @@
 #pragma once
 #include <tks/Extensions/MediaSystem/MediaModuleBase.hpp>
+#include <tks/Extensions/MediaSystem/Audio/AudioEncoding.hpp>
+#include <tks/Extensions/MediaSystem/Audio/AudioTimeline.hpp>
+#include <tks/Extensions/MediaSystem/Audio/IAudioSource.hpp>
+#include <atomic>
+#include <deque>
+#include <mutex>
+#include <optional>
 
-class AEncodeHelper final : public MediaModule<AEncodeHelper> {
+class AEncodeHelper final : public MediaModule<AEncodeHelper>, public tks::IAudioSourceSink {
     TKSReflInt(bitRate, 320000);
+    TKSReflInt(audioSampleRate, 48000);
+    TKSReflInt(audioChannels, 2);
 
-    av::Stream astream;
-    av::AudioEncoderContext aencoder;
-    av::AudioResampler aresampler;
+    std::mutex stateMutex_;
+    moodycamel::ConcurrentQueue<tks::TimedAudioChunk> incomingChunks_;
+    std::deque<av::Packet> readyPackets_;
+    std::optional<tks::AudioTimeline> timeline_;
+    std::optional<tks::Mp3AudioEncoder> encoder_;
+    tks::IAudioSource* activeSource_ = nullptr;
+    tks::AudioSyncPolicy syncPolicy_{};
+    std::atomic<uint64_t> droppedChunks_{ 0 };
 
-    std::deque<av::AudioSamples> audioFifo;          // 重采样后等待凑帧的样本块
-    std::deque<av::Packet> flushPackets;       // TrySetOff 冲刷出的所有包
-    moodycamel::ConcurrentQueue<av::AudioSamples> pendingAudioSamples;
-    std::atomic<double> lastStreamDuration = 0.0;
-
-    int frameSize = 0;                              // 编码器要求的帧长（采样点数）
-
-    // 槽位计数器：保证 PTS 绝对连续
-    bool slotInitialized = false;
-    int64_t slotCounter = 0;
+    bool audioActive_ = false;
+    bool stopRequested_ = false;
+    bool encoderFinished_ = false;
 
     bool Init() override;
+    bool Deinit() override;
     void SetOn(const tks::AVStartInfo& info);
-    bool CheckResampler(av::AudioSamples& converted, av::AudioSamples&& asamples);
-    void SetPacketTiming(av::Packet& packet, int64_t ptsSamples);
+    void SetOff();
+    void ResetSessionLocked() noexcept;
+    void DrainIncomingLocked();
+    void DrainTimelineLocked();
+    void FailSessionLocked(const std::string& error);
+    std::optional<av::Packet> TakeReadyPacketLocked();
 
-    std::optional<av::Packet> EncodeOneFrame();
-    void FlushAll();
 public:
-    void SubmitAudioSamples(av::AudioSamples&& samples);
+    void OnAudioChunk(tks::TimedAudioChunk&& chunk) noexcept override;
     std::optional<av::Packet> Encode();
     std::optional<av::Packet> TrySetOff();
 };

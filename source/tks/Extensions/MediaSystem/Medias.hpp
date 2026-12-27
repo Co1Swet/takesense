@@ -1,5 +1,6 @@
 #pragma once
 #include "MediaSystem.hpp"
+#include "Audio/AudioSourceManager.hpp"
 #include "MediaProcesser/MediaProcesser.hpp"
 #include "MediaRecorder/MediaRecords.hpp"
 #include "AVCodecManager/AVCodecManager.hpp"

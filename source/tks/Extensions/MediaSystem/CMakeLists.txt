@@ -1,6 +1,19 @@
 add_library(MediaSystem
     MediaSystem.cpp
 
+    Audio/IAudioSource.hpp
+    Audio/AudioTypes.hpp
+    Audio/AudioClock.hpp
+    Audio/AudioClock.cpp
+    Audio/AudioStreamConverter.hpp
+    Audio/AudioStreamConverter.cpp
+    Audio/AudioTimeline.hpp
+    Audio/AudioTimeline.cpp
+    Audio/AudioEncoding.hpp
+    Audio/AudioEncoding.cpp
+    Audio/AudioSourceManager.hpp
+    Audio/AudioSourceManager.cpp
+
     AVCodecManager/AVCodecManager.cpp
     AVCodecManager/OpenH264/OpenH264.cpp
     AVCodecManager/H264Nvenc/H264Nvenc.cpp

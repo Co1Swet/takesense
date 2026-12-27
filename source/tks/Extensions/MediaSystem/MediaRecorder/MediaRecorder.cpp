@@ -2,6 +2,7 @@
 #include <tks/Framework/Base/UI/UI.hpp>
 #include <tks/Extensions/MediaSystem/MediaRecorder/APipeline/AEncodeHelper/AEncodeHelper.hpp>
 #include <tks/Extensions/MediaSystem/MediaRecorder/MediaParamManager/MediaParamManager.hpp>
+#include <tks/Extensions/MediaSystem/Audio/AudioClock.hpp>
 
 void MediaRecorder::CaptureCallback() {
     ImGui::GetBackgroundDrawList()->AddCallback(
@@ -127,6 +128,7 @@ bool MediaRecorder::StartRecording(const std::string& fullPath, bool advance) {
     CtrlPacket ctrlPacket;
     while (this->bufferPackets.try_dequeue(ctrlPacket)) {}
 
+    bool setOnPublished = false;
     try {
         this->LogInfo(std::format("准备打开输出上下文: {}", outFile));
         this->ofctx.openOutput(outFile);
@@ -137,10 +139,12 @@ bool MediaRecorder::StartRecording(const std::string& fullPath, bool advance) {
         auto&& [rInfo] = SetOnMsg.Access<tks::AVStartInfo>();
         rInfo.pOutCtx = &this->ofctx;
         rInfo.startTime = std::chrono::steady_clock::now();
+        rInfo.startQpc = tks::NowQpc();
         rInfo.pFilenameWithoutStem = &fileName;
         rInfo.targetFPS = fps;
         rInfo.startAsAdvancedMode = advance;
         this->PublishSync(SetOnMsg);
+        setOnPublished = true;
         this->LogSucc("音视频系统SetOn完毕");
 
         this->ofctx.writeHeader();
@@ -155,6 +159,15 @@ bool MediaRecorder::StartRecording(const std::string& fullPath, bool advance) {
     }
     catch (const std::exception& e) {
         this->LogError(std::format("启动失败: {}", e.what()));
+        if (setOnPublished) {
+            try {
+                this->PublishSync("MediaSync/SetOff"_hash);
+                while (this->pAEncodeHelper->TrySetOff()) {}
+            }
+            catch (...) {
+                this->LogError("启动失败后回收音频状态时发生异常");
+            }
+        }
         this->ofctx.close();
         return false;
     }

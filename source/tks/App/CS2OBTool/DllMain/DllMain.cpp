@@ -43,6 +43,7 @@ void StartImpl(HMODULE& hModule) {
         | CreateModule<H264Mf>
         | CreateModule<AVCodecManager>
 
+        | CreateModule<AudioSourceManager>
         | CreateModule<AudioCapturer>
         | CreateModule<AEncodeHelper>
 
