@@ -13,6 +13,9 @@ namespace CS2::Signatures {
         inline constexpr tks::Memory::Pattern Pos_Call_CInputService_ProcessCommands("E8 ?? ?? ?? ?? 4C 8B BC 24 ?? ?? 00 00 45 84 ED");
         inline constexpr tks::Memory::Pattern Pos_DemoSkipFinish("C7 87 ?? ?? ?? ?? FF FF FF FF 48 C7 87 ?? ?? ?? ?? FF FF FF FF FF 15");
     }
+    namespace Keyboard {
+        inline constexpr tks::Memory::Pattern Pos_UserCmdCacheArray("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 83 7F 2C 00 48 8B D8");
+    }
     namespace Utils {
         inline constexpr tks::Memory::Pattern CSHashString("48 83 EC 28 45 8B D0 4C 8B C9 48 83 FA 04 0F 82 ?? ?? ?? ?? 0F B6 09 48 89 5C 24 20 8D 41 BF 3C 19 77 03 80 C1 20");
         inline constexpr tks::Memory::Pattern CUtlString_Assign("48 89 5C 24 10 57 48 83 EC 20 48 8B 41 18 49 8B F8 48 8B D9 4C 3B C0 77 34");

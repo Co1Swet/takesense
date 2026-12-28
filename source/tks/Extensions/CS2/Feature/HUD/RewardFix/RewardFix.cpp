@@ -170,20 +170,20 @@ void RewardFix::T(CS2::RoundEndReason reason, bool alive) {
 }
 
 void RewardFix::OnRoundStart(CS2::CGameEvent* pEvent) {
-    try {
-        auto pPawn = this->CS2Entitys->TryGetObservingPawn();
-        if (!pPawn)return;
-        auto team = tks::MRead(pPawn->m_iTeamNum());
-        auto pGameRule = this->CS2->client.dwGameRules();
-        if (!pGameRule)return;
+    // try {
+    //     auto pPawn = this->CS2Entitys->TryGetObservingPawn();
+    //     if (!pPawn)return;
+    //     auto team = tks::MRead(pPawn->m_iTeamNum());
+    //     auto pGameRule = this->CS2->client.dwGameRules();
+    //     if (!pGameRule)return;
 
-        auto s = pGameRule->m_iRoundStartRoundNumber;
-        auto alive = pGameRule->m_iMatchStats_PlayersAlive_CT[s];
-        int x = 10;
-        ++x;
+    //     auto s = pGameRule->m_iRoundStartRoundNumber;
+    //     auto alive = pGameRule->m_iMatchStats_PlayersAlive_CT[s];
+    //     int x = 10;
+    //     ++x;
 
-    }
-    catch (const tks::Exception& e) {
-        this->LogError(e);
-    }
+    // }
+    // catch (const tks::Exception& e) {
+    //     this->LogError(e);
+    // }
 }

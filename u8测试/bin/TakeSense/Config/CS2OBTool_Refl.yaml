@@ -64,6 +64,7 @@ NameController.noClantag: false
 PlayerHub.showWindow: false
 FileInjector.showWindow: false
 SpatialProbeService.showWindow: false
+UserCmdHeldProvider.showWindow: false
 FreeCameraController.showWindow: false
 FreeCameraController.moveSpeed: 280.572
 CameraSystem.showWindow: false
@@ -194,6 +195,17 @@ DeathFix.showDeathPanel: true
 ThrowableTextFix.showWindow: false
 ThrowableTextFix.enable: true
 KeyboardOverlay.showWindow: false
+KeyboardOverlay.enabled: false
+KeyboardOverlay.showMouse: true
+KeyboardOverlay.scale: 1
+KeyboardOverlay.mouseScale: 1
+KeyboardOverlay.positionX: 50
+KeyboardOverlay.positionY: 95
+KeyboardOverlay.mousePositionMode: 0
+KeyboardOverlay.mousePositionX: 75
+KeyboardOverlay.mousePositionY: 50
+KeyboardOverlay.opacity: 0.95
+KeyboardOverlay.mouseOpacity: 0.95
 ViewModelController.showWindow: false
 SkinConfigger.showWindow: false
 SkinController.showWindow: false

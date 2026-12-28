@@ -10,6 +10,7 @@
 #include "PlayerHub/PlayerHub.hpp"
 #include "FileInjector/FileInjector.hpp"
 #include "SpatialProbeService/SpatialProbeService.hpp"
+#include "UserCmdHeldProvider/UserCmdHeldProvider.hpp"
 
 using tks::Framework::CreateModule;
 
@@ -25,6 +26,7 @@ tks::Framework::ModuleManager& CreateCS2SupportModules(tks::Framework::ModuleMan
         | CreateModule<PlayerHub>
         | CreateModule<FileInjector>
         | CreateModule<SpatialProbeService>
+        | CreateModule<UserCmdHeldProvider>
         ;
     return manager;
 }
