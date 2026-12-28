@@ -8,10 +8,11 @@ class KeyboardOverlay final : public CSModule<KeyboardOverlay> {
 
     TKSReflBool(enabled, false);
     TKSReflBool(showMouse, true);
+    TKSReflBool(showKeyboardBackground, true);
     TKSReflFloat(scale, 1.0f);
     TKSReflFloat(mouseScale, 1.0f);
-    TKSReflFloat(positionX, 50.0f);
-    TKSReflFloat(positionY, 95.0f);
+    TKSReflFloat(positionX, 40.0f);
+    TKSReflFloat(positionY, 80.0f);
     TKSReflInt(mousePositionMode, 0);
     TKSReflFloat(mousePositionX, 75.0f);
     TKSReflFloat(mousePositionY, 50.0f);

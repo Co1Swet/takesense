@@ -195,12 +195,13 @@ DeathFix.showDeathPanel: true
 ThrowableTextFix.showWindow: false
 ThrowableTextFix.enable: true
 KeyboardOverlay.showWindow: false
-KeyboardOverlay.enabled: false
+KeyboardOverlay.enabled: true
 KeyboardOverlay.showMouse: true
+KeyboardOverlay.showKeyboardBackground: false
 KeyboardOverlay.scale: 1
 KeyboardOverlay.mouseScale: 1
-KeyboardOverlay.positionX: 50
-KeyboardOverlay.positionY: 95
+KeyboardOverlay.positionX: 40
+KeyboardOverlay.positionY: 80
 KeyboardOverlay.mousePositionMode: 0
 KeyboardOverlay.mousePositionX: 75
 KeyboardOverlay.mousePositionY: 50

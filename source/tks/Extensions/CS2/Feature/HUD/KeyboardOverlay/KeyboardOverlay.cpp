@@ -31,7 +31,7 @@ namespace {
 
     // 按标准 QWERTY 键盘错位排列；未显示的普通键位保留为空隙。
     constexpr KeyDef kKeys[] = {
-        { "TAB",   0.0f, 0.0f, 1.5f, kInScore },
+        { "TAB",   0.0f, 0.0f, 0.7f, kInScore },
         { "W",     1.5f, 0.0f, 1.0f, kInForward },
         { "E",     2.5f, 0.0f, 1.0f, kInUse },
         { "R",     3.5f, 0.0f, 1.0f, kInReload },
@@ -77,6 +77,7 @@ void KeyboardOverlay::Menu() {
     ImGui::SameLine();
     if (ImGui::Button("恢复默认外观")) {
         this->showMouse.store(true, std::memory_order_release);
+        this->showKeyboardBackground.store(true, std::memory_order_release);
         this->scale.store(1.0f, std::memory_order_release);
         this->mouseScale.store(1.0f, std::memory_order_release);
         this->positionX.store(50.0f, std::memory_order_release);
@@ -89,6 +90,7 @@ void KeyboardOverlay::Menu() {
     }
 
     ImGui::SeparatorText("键盘");
+    tks::UI::Checkbox("显示键盘底板", this->showKeyboardBackground);
     ImGui::TextUnformatted("位置比例（视口左上角为原点）");
     tks::UI::SliderFloat("水平位置", this->positionX, 0.0f, 100.0f, "%.0f%%");
     tks::UI::SliderFloat("垂直位置", this->positionY, 0.0f, 100.0f, "%.0f%%");
@@ -134,6 +136,8 @@ void KeyboardOverlay::Draw() {
     const float mouseOpacity = std::clamp(
         this->mouseOpacity.load(std::memory_order_acquire), 0.05f, 1.0f);
     const bool showMouse = this->showMouse.load(std::memory_order_acquire);
+    const bool showKeyboardBackground =
+        this->showKeyboardBackground.load(std::memory_order_acquire);
 
     const float keyUnit = 50.0f * s;
     const float keyHeight = 46.0f * s;
@@ -189,10 +193,12 @@ void KeyboardOverlay::Draw() {
     };
 
     ImDrawList* drawList = ImGui::GetBackgroundDrawList();
-    drawList->AddRectFilled(ImVec2(x, y), ImVec2(x + width, y + height),
-        keyColor(12, 15, 22, 0.72f), rounding);
-    drawList->AddRect(ImVec2(x, y), ImVec2(x + width, y + height),
-        keyColor(120, 135, 155, 0.28f), rounding, 1.0f * s, 0);
+    if (showKeyboardBackground) {
+        drawList->AddRectFilled(ImVec2(x, y), ImVec2(x + width, y + height),
+            keyColor(12, 15, 22, 0.72f), rounding);
+        drawList->AddRect(ImVec2(x, y), ImVec2(x + width, y + height),
+            keyColor(120, 135, 155, 0.28f), rounding, 1.0f * s, 0);
+    }
 
     ImFont* font = ImGui::GetFont();
     const ImU32 idleFill = keyColor(30, 35, 45, 0.90f);
