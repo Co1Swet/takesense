@@ -94,6 +94,9 @@ void DemRecordPassManager::OnRemove(tks::Message& msg) {
         return this->LogError(std::format("请求移除缓冲区下标越界：index={}, size={}", index, vec.size()));
     this->LogInfo(std::format("移除缓冲任务：{}", vec[index].desc));
     vec.erase(vec.begin() + index);
+    if (vec.empty()) {
+        this->bufferTasks.erase(it);
+    }
 }
 
 void DemRecordPassManager::OnRemovePass(tks::Message& msg) {
