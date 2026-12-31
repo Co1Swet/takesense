@@ -60,12 +60,14 @@ void DemRecordPassManager::Window() {
         auto p = path.c_str();
         p += pos;
 
-        ImGui::PushID(p);
+        ImGui::PushID(path.c_str());
         auto pop = scope_exit([&]() {
             ImGui::PopID();
             });
 
-        if (ImGui::CollapsingHeader(p)) {
+        const bool open = ImGui::CollapsingHeader(p);
+        ImGui::SetItemTooltip("%s.dem", path.c_str());
+        if (open) {
             renderTasks(tasks, path);
         }
 
