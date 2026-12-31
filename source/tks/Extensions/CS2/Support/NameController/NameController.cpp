@@ -122,11 +122,11 @@ tks::Hook::Then NameController::HandleGetDecoratedPlayerName(tks::Hook* hk, RegC
     return tks::Hook::Then::SkipAllAndContinue; // 继续执行原始函数，获取装饰名并写入 pBuffer
 }
 
-void NameController::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void NameController::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "Name/Player/Set"_hash: {
-        auto&& [uid] = Msg.Access<Steam64UID>();
-        auto* pNetExt = Msg.asp.get<tks::NetExt>();
+        auto&& [uid] = Msg->Access<Steam64UID>();
+        auto* pNetExt = Msg->asp.get<tks::NetExt>();
         if (!pNetExt) break;
         auto newName = pNetExt->str1;
         std::unique_lock lock(this->smutex);

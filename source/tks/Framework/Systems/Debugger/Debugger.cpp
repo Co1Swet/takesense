@@ -99,10 +99,10 @@ bool tks::Debugger::Init() {
 
     return true;
 }
-void tks::Debugger::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void tks::Debugger::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Debugger/SetMaxInfoCount"_hash: {
-        auto&& [count] = msg.Access<int>();
+        auto&& [count] = msg->Access<int>();
         this->ResetMaxMsgCount(count);
         break;
     }
@@ -111,7 +111,7 @@ void tks::Debugger::ProcessMsg(tks::Message& msg) {
     case "Log/Succ"_hash:
     case "Log/Warning"_hash: {
         if (this->autoScroll)this->needAutoScroll = true;
-        auto fmtted = msg.asp.get<tks::NetExt>()->str1;
+        auto fmtted = msg->asp.get<tks::NetExt>()->str1;
         this->AddMsg(std::move(fmtted));
         break;
     }

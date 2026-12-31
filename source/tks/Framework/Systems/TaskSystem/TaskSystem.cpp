@@ -89,10 +89,10 @@ bool tks::TaskSystem::Init() {
     return true;
 }
 
-void tks::TaskSystem::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void tks::TaskSystem::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Task/Create"_hash: {
-        auto task = std::move(*msg.asp.get<tks::Task>());
+        auto task = std::move(*msg->asp.get<tks::Task>());
         this->HandleAddTask(std::move(task));
         break;
     }

@@ -118,10 +118,10 @@ bool SkyController::Init() {
     return true;
 }
 
-void SkyController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void SkyController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Sky/Color/Set"_hash: {
-        auto&& [color] = msg.Access<uint32_t>();
+        auto&& [color] = msg->Access<uint32_t>();
         this->skyColor.store(color);
         break;
     }
@@ -130,7 +130,7 @@ void SkyController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Sky/BrightScale/Set"_hash: {
-        auto&& [brightScale] = msg.Access<float>();
+        auto&& [brightScale] = msg->Access<float>();
         this->brightScale.store(brightScale);
         break;
     }
@@ -139,7 +139,7 @@ void SkyController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Sky/materials/Set"_hash: {
-        this->OnMsgSetMaterial(msg);
+        this->OnMsgSetMaterial(*msg);
         break;
     }
     case "Sky/materials/Reset"_hash: {
@@ -148,7 +148,7 @@ void SkyController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Sky/materials/ReportNew"_hash: {
-        this->OnMsgReportNew(msg);
+        this->OnMsgReportNew(*msg);
         break;
     }
     default:

@@ -17,7 +17,7 @@ namespace tks {
         IModule& operator=(IModule&&) = delete;
     protected:
         virtual bool Init() = 0;
-        virtual void ProcessMsg(tks::Message& msg) {}
+        virtual void ProcessMsg(tks::Message* msg) {}
         // 模块需要自行保证此函数的线程安全性，此函数常常用于抛出信号停止自己的线程
         // 如有资源释放尽量走析构函数
         virtual bool Deinit() { return true; }

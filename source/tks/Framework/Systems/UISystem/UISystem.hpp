@@ -17,7 +17,7 @@ namespace tks {
 
         bool Init()override;
         bool Deinit()override;
-        void ProcessMsg(tks::Message& Msg)override;
+        void ProcessMsg(tks::Message* Msg)override;
     public:
         std::atomic<bool>WantCaptureMouse{ false };
         std::atomic<bool>WantTextInput{ false };

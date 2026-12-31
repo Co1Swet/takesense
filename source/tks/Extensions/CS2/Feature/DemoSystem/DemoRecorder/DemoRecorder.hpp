@@ -22,5 +22,5 @@ class DemoRecorder final : public DemModule<DemoRecorder> {
 
     void Window()const;
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

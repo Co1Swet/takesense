@@ -15,7 +15,7 @@ class FreeCameraController final :public CSModule<FreeCameraController>, public 
     std::chrono::steady_clock::time_point LastUpdateTime = std::chrono::steady_clock::now();
     void Menu();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 
     bool HandleUpdateCSView(CS2::CViewSetup* viewSetup, const int& num, bool& camLeavePlayer)override;
 };

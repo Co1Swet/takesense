@@ -76,10 +76,10 @@ bool MediaRecorder::Init() {
     return true;
 }
 
-void MediaRecorder::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void MediaRecorder::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Media/Record/Start"_hash: {
-        auto* ext = msg.asp.get<tks::NetExt>();
+        auto* ext = msg->asp.get<tks::NetExt>();
         this->StartRecording(ext->str1, this->pMediaState->nextStartUseAdvancedMode.load());
         break;
     }

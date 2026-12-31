@@ -18,7 +18,7 @@ class RecordingScheduler final :public CSModule<RecordingScheduler>, public Medi
     mutable std::atomic<bool> busy{ false };
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 
     tks::CoTask Main();
 

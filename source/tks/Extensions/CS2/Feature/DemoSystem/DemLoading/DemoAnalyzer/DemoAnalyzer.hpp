@@ -11,5 +11,5 @@ class DemoAnalyzer final : public DemModule<DemoAnalyzer> {
     tks::CoTask AnalyzeDemoWithCSDA(const std::string& key, const std::string& demoName, const fs::path& demoPath);
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

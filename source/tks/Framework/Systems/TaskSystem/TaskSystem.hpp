@@ -31,7 +31,7 @@ namespace tks {
         std::unordered_map<std::string, std::unique_ptr<Worker>>workers{};
         bool Init()override;
         bool Deinit()override;
-        void ProcessMsg(tks::Message& msg)override;
+        void ProcessMsg(tks::Message* msg)override;
     public:
         void HandleAddTask(tks::Task&& msg);
     };

@@ -20,7 +20,7 @@ namespace tks {
         Padding padding;
 
         bool Init()override;
-        void ProcessMsg(tks::Message& msg)override;
+        void ProcessMsg(tks::Message* msg)override;
         void Window();
     public:
         void HandleUpdate();

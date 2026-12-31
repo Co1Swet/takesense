@@ -17,7 +17,7 @@ class CampathManager final : public CamSysModule<CampathManager>, public DemModu
     void UI()const;
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 
     FreeCameraPath* CampathCreate(const std::string& name);
     bool CampathSaveAll();

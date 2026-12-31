@@ -14,7 +14,7 @@ namespace tks::Framework {
 
         bool Init()override;
         bool Deinit()override;
-        void ProcessMsg(tks::Message& msg)override;
+        void ProcessMsg(tks::Message* msg)override;
         bool RegisteModule(tks::GlobalModuleOwner module);
     public:
         // 创建模块

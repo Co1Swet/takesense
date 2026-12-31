@@ -60,10 +60,10 @@ bool CamMacroManager::Init() {
     return true;
 }
 
-void CamMacroManager::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CamMacroManager::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "CamMacro/Create"_hash: {
-        auto name = msg.asp.get<tks::NetExt>()->str1;
+        auto name = msg->asp.get<tks::NetExt>()->str1;
         std::unique_lock lock(this->smutex);
         if (!this->CamMacroCreate(name)) {
             this->LogError(std::format("创建运镜宏失败：{}", name));
@@ -71,7 +71,7 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamMacro/Delete"_hash: {
-        auto name = msg.asp.get<tks::NetExt>()->str1;
+        auto name = msg->asp.get<tks::NetExt>()->str1;
         std::unique_lock lock(this->smutex);
         if (!this->CamMacroDelete(name)) {
             this->LogError(std::format("删除运镜宏失败：{}", name));
@@ -79,14 +79,14 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamMacro/Play"_hash: {
-        auto name = msg.asp.get<tks::NetExt>()->str1;
+        auto name = msg->asp.get<tks::NetExt>()->str1;
         std::unique_lock lock(this->smutex);
         this->PlayCamMacro(name);
         break;
     }
     case "CamMacro/OpenDebug"_hash: {
         std::unique_lock lock(this->smutex);
-        auto& name = msg.asp.get<tks::NetExt>()->str1;
+        auto& name = msg->asp.get<tks::NetExt>()->str1;
         auto pCamMacro = this->FindCamMacro(name);
         if (!pCamMacro)break;
         this->pOperatingMacro = pCamMacro;
@@ -94,7 +94,7 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamMacro/DebugKCP"_hash: {
-        auto& name = msg.asp.get<tks::NetExt>()->str1;
+        auto& name = msg->asp.get<tks::NetExt>()->str1;
         std::unique_lock lock(this->smutex);
         const auto* pCamMacro = this->FindCamMacro(name);
         if (!pCamMacro)break;
@@ -103,7 +103,7 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamMacro/ClearOne"_hash: {
-        auto& name = msg.asp.get<tks::NetExt>()->str1;
+        auto& name = msg->asp.get<tks::NetExt>()->str1;
         std::unique_lock lock(this->smutex);
         auto* pCamMacro = this->FindCamMacro(name);
         if (!pCamMacro)break;
@@ -113,7 +113,7 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
     }
     case "CamMacro/SaveOne"_hash: {
         std::shared_lock lock(this->smutex);
-        auto& name = msg.asp.get<tks::NetExt>()->str1;
+        auto& name = msg->asp.get<tks::NetExt>()->str1;
         const auto* pCamMacro = this->FindCamMacro(name);
         if (!pCamMacro)break;
         auto path = this->Path()->PathGetFromKey("kCamMacros");
@@ -131,8 +131,8 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamMacro/AddCampath"_hash: {
-        auto pNetExt = msg.asp.get<tks::NetExt>();
-        auto&& [offset] = msg.Access<double>();
+        auto pNetExt = msg->asp.get<tks::NetExt>();
+        auto&& [offset] = msg->Access<double>();
         std::unique_lock lock(this->smutex);
         auto* pCamMacro = this->FindCamMacro(pNetExt->str1);
         if (!pCamMacro)break;
@@ -148,7 +148,7 @@ void CamMacroManager::ProcessMsg(tks::Message& msg) {
     }
     case "CamMacro/RemoveCampath"_hash: {
         std::unique_lock lock(this->smutex);
-        auto pNetExt = msg.asp.get<tks::NetExt>();
+        auto pNetExt = msg->asp.get<tks::NetExt>();
         auto* pCamMacro = this->FindCamMacro(pNetExt->str1);
         if (!pCamMacro)break;
         pCamMacro->RemoveCampath(pNetExt->str2);

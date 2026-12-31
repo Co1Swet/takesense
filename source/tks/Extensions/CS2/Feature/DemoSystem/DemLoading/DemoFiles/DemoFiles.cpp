@@ -130,8 +130,8 @@ bool DemoFiles::Init() {
     return true;
 }
 
-void DemoFiles::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoFiles::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Refresh"_hash: {
         std::unique_lock lock(this->smutex);
         this->demoFiles.clear();

@@ -126,11 +126,11 @@ bool DemoRecorder::Init() {
     return true;
 }
 
-void DemoRecorder::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoRecorder::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Pass/Commit"_hash: {
         std::unique_lock lock(this->smutex);
-        auto pass = std::move(*msg.asp.get<Demo::Record::Pass>());
+        auto pass = std::move(*msg->asp.get<Demo::Record::Pass>());
         this->recordPasses.push_back(std::make_shared<Demo::Record::Pass>(std::move(pass)));
         break;
     }
@@ -153,7 +153,7 @@ void DemoRecorder::ProcessMsg(tks::Message& msg) {
     }
     case "Demo/Pass/SetOutput"_hash: {
         std::unique_lock lock(this->smutex);
-        auto target = msg.asp.get<tks::NetExt>()->str1;
+        auto target = msg->asp.get<tks::NetExt>()->str1;
         if (target.empty()) {
             this->LogError("不能使用空子路径作为输出路径");
             return;

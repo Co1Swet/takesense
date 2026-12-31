@@ -6,5 +6,5 @@ class VirtualUser final :public CSModule<VirtualUser> {
 
     bool Init()override;
     void Main();
-    void ProcessMsg(tks::Message& Msg)override;
+    void ProcessMsg(tks::Message* Msg)override;
 };

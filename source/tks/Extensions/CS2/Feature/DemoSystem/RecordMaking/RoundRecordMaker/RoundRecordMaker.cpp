@@ -64,20 +64,20 @@ void RoundRecordMaker::MakeFullRoundTask(const std::string& kDir, const std::str
     this->PublishRecordTask(std::move(rTask));
 }
 
-void RoundRecordMaker::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void RoundRecordMaker::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Record/Commit/Round"_hash: {
-        tks::Message commit(msg);
+        tks::Message commit(*msg);
         commit.type = "Demo/Record/Commit/All"_hash;
         this->PublishAsync(std::move(commit));
         break;
     }
     case "Demo/Record/Make/Kill"_hash: {
-        auto r= this->ParseDemoPath(msg);
+        auto r= this->ParseDemoPath(*msg);
         if (!r)return this->LogError(std::format("无法解析Demo路径: {}", r.error()));
 
         auto&& [kDir, demoName, path] = *r;
-        auto&& [uid, round, idx] = msg.Access<Steam64UID, size_t, size_t>();
+        auto&& [uid, round, idx] = msg->Access<Steam64UID, size_t, size_t>();
 
         auto pDemoInfo = this->pDemSys->GetDemoInfo(kDir,demoName);
         const auto& info = pDemoInfo->players.at(uid).roundInfo.at(round);
@@ -103,11 +103,11 @@ void RoundRecordMaker::ProcessMsg(tks::Message& msg) {
     }
     case "Demo/Record/Make/RoundKill"_hash: {
         try {
-            auto r = this->ParseDemoPath(msg);
+            auto r = this->ParseDemoPath(*msg);
             if (!r)return this->LogError(std::format("无法解析Demo路径: {}", r.error()));
 
             auto&& [kDir, demoName, path] = *r;
-            auto&& [uid, round] = msg.Access<Steam64UID, size_t>();
+            auto&& [uid, round] = msg->Access<Steam64UID, size_t>();
 
             auto pDemoInfo = this->pDemSys->GetDemoInfo(kDir, demoName);
             const auto& info = pDemoInfo->players.at(uid).roundInfo.at(round);
@@ -138,12 +138,12 @@ void RoundRecordMaker::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/Record/Make/Death"_hash: {
-        auto* pExt = msg.asp.get<tks::NetExt>();
-        auto r = this->ParseDemoPath(msg);
+        auto* pExt = msg->asp.get<tks::NetExt>();
+        auto r = this->ParseDemoPath(*msg);
         if (!r)return this->LogError(std::format("无法解析Demo路径: {}", r.error()));
 
         auto&& [kDir, demoName, path] = *r;
-        auto&& [uid, round] = msg.Access<Steam64UID, size_t>();
+        auto&& [uid, round] = msg->Access<Steam64UID, size_t>();
         auto pDemoInfo = this->pDemSys->GetDemoInfo(kDir, demoName);
         const auto& info = pDemoInfo->players.at(uid).roundInfo.at(round);
         if (!info.Bekilled)return;
@@ -165,20 +165,20 @@ void RoundRecordMaker::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/Record/Make/FullRound"_hash: {
-        auto r = this->ParseDemoPath(msg);
+        auto r = this->ParseDemoPath(*msg);
         if (!r)return this->LogError(std::format("无法解析Demo路径: {}", r.error()));
 
         auto&& [kDir, demoName, path] = *r;
-        auto&& [uid, round] = msg.Access<Steam64UID, size_t>();
+        auto&& [uid, round] = msg->Access<Steam64UID, size_t>();
         this->MakeFullRoundTask(kDir, demoName, uid, round);
         break;
     }
     case "Demo/Record/Make/FullRound/EveryOne"_hash: {
-        auto r = this->ParseDemoPath(msg);
+        auto r = this->ParseDemoPath(*msg);
         if (!r)return this->LogError(std::format("无法解析Demo路径: {}", r.error()));
 
         auto&& [kDir, demoName, path] = *r;
-        auto&& [round] = msg.Access<size_t>();
+        auto&& [round] = msg->Access<size_t>();
         auto pDemoInfo = this->pDemSys->GetDemoInfo(kDir, demoName);
         if (!pDemoInfo) {
             this->LogError(std::format("无法获取Demo信息：{}{}", kDir, demoName));

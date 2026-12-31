@@ -50,24 +50,24 @@ bool tks::UICoordinator::Init() {
     return true;
 }
 
-void tks::UICoordinator::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void tks::UICoordinator::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "UISystem/UICallback"_hash: {
-        tks::UINode node = std::move(*msg.asp.get<tks::UINode>());
-        auto&& [target, str] = msg.Access<uint64_t, const char*>();
+        tks::UINode node = std::move(*msg->asp.get<tks::UINode>());
+        auto&& [target, str] = msg->Access<uint64_t, const char*>();
         this->UICallbacks[target].push_back(std::move(node));
 
         this->LogSucc(std::format("UI节点: {} 回调于： {}", node.name, str));
         break;
     }
     case "UISystem/ModulePush"_hash: {
-        tks::UINode* pNode = msg.asp.get<tks::UINode>();
+        tks::UINode* pNode = msg->asp.get<tks::UINode>();
         auto&& [node, idx] = this->midPack.Push(std::move(*pNode));
         this->LogSucc(std::format("接收到UI节点: {} (索引 {})", node.name, idx));
         break;
     }
     case "UINode/Swap"_hash: {
-        auto pNet = msg.asp.get<tks::NetExt>();
+        auto pNet = msg->asp.get<tks::NetExt>();
         if (!pNet) break;
         if (this->midPack.Swap(pNet->str1, pNet->str2)) {
             this->LogSucc(std::format("交换节点: {} <-> {}", pNet->str1, pNet->str2));
@@ -78,13 +78,13 @@ void tks::UICoordinator::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "UISystem/ModulePush/Background"_hash: {
-        tks::UINode* pNode = msg.asp.get<tks::UINode>();
+        tks::UINode* pNode = msg->asp.get<tks::UINode>();
         auto&& [node, idx] = this->backgoundPack.Push(std::move(*pNode));
         this->LogSucc(std::format("接收到UI节点: {} (索引 {})", node.name, idx));
         break;
     }
     case "UINode/Swap/Background"_hash: {
-        auto pNet = msg.asp.get<tks::NetExt>();
+        auto pNet = msg->asp.get<tks::NetExt>();
         if (!pNet) break;
         if (this->backgoundPack.Swap(pNet->str1, pNet->str2)) {
             this->LogSucc(std::format("交换节点: {} <-> {}", pNet->str1, pNet->str2));

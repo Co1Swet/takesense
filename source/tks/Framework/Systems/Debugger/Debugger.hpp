@@ -24,6 +24,6 @@ namespace tks {
         void ResetMaxMsgCount(const int Max);
 
 		bool Init()override;
-		void ProcessMsg(tks::Message& Msg)override;        
+		void ProcessMsg(tks::Message* Msg)override;
 	};
 }

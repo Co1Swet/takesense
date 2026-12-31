@@ -96,8 +96,8 @@ void CamPackManager::HandleUpdate() {
     }
 }
 
-void CamPackManager::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CamPackManager::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Game/NewRound"_hash: {
         std::shared_lock lock(this->smutex);
         if (!this->pActiveCamPack) break;
@@ -118,7 +118,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
 
     case "CamPack/Create"_hash: {
         std::unique_lock lock(this->smutex);
-        const auto* ext = msg.asp.get<tks::NetExt>();
+        const auto* ext = msg->asp.get<tks::NetExt>();
         if (ext->str1.empty()) break;
         if (this->camPacks.find(ext->str1) == this->camPacks.end()) {
             this->CamPackCreate(ext->str1);
@@ -129,7 +129,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
     }
     case "CamPack/Apply"_hash: {
         std::unique_lock lock(this->smutex);
-        const auto* ext = msg.asp.get<tks::NetExt>();
+        const auto* ext = msg->asp.get<tks::NetExt>();
         auto pack = this->FindCamPack(ext->str1);
         if (!pack) break;
         this->CamPackApply(pack);
@@ -139,7 +139,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
         std::shared_lock lock(this->smutex);
         nlohmann::json status;
         status["type"] = "CamPack/Status";
-        const auto* ext = msg.asp.get<tks::NetExt>();
+        const auto* ext = msg->asp.get<tks::NetExt>();
         status["requestId"] = ext ? ext->str1 : "";
         status["active"] = nullptr;
         if (this->pActiveCamPack) {
@@ -153,7 +153,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
     }
     case "CamPack/Delete"_hash: {
         std::unique_lock lock(this->smutex);
-        const auto* ext = msg.asp.get<tks::NetExt>();
+        const auto* ext = msg->asp.get<tks::NetExt>();
         this->CamPackDelete(ext->str1);
 
         if (this->pOperatingCamPack && this->pOperatingCamPack->GetName() == ext->str1) {
@@ -179,7 +179,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
     }
     case "CamPack/OpenDebug"_hash: {
         std::unique_lock lock(this->smutex);
-        const auto* ext = msg.asp.get<tks::NetExt>();
+        const auto* ext = msg->asp.get<tks::NetExt>();
         auto pack = this->FindCamPack(ext->str1);
         if (!pack) break;
         this->pOperatingCamPack = pack;
@@ -191,7 +191,7 @@ void CamPackManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CamPack/ToggleShortcut"_hash: {
-        auto&& [v] = msg.Access<bool>();
+        auto&& [v] = msg->Access<bool>();
         this->shortcutEnable.store(v, std::memory_order_release);
         break;
     }

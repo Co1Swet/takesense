@@ -11,7 +11,7 @@ class NameController final :public CSModule<NameController> {
 
     std::string newNameBuffer;
     bool Init()override;
-    void ProcessMsg(tks::Message& Msg)override;
+    void ProcessMsg(tks::Message* Msg)override;
     void UIPlayer(tks::Message* msg);
 
     bool SetReplace(Steam64UID uid, const std::string& newName);

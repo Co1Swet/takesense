@@ -46,10 +46,10 @@ bool DemoPlayerInfoRender::Init() {
     return true;
 }
 // Update驱动在UI线程处理消息，不需要加锁
-void DemoPlayerInfoRender::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoPlayerInfoRender::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Info/Notify"_hash: {
-        auto r = this->ParseDemoPath(msg);
+        auto r = this->ParseDemoPath(*msg);
         if (!r)break;
         auto&& [kDir, demoName, path] = *r;
         auto pInfo = this->pDemSys->GetDemoInfo(kDir, demoName);

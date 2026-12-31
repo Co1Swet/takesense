@@ -157,16 +157,16 @@ void HookConsole::OnMainLoop() {
     }
 }
 
-void HookConsole::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void HookConsole::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Game/Command"_hash: {
-        auto cmd = msg.asp.get<tks::NetExt>()->str1;
+        auto cmd = msg->asp.get<tks::NetExt>()->str1;
         this->LogInfo(std::format("推入缓冲队列：{}", cmd));
         this->bufferGameCmds.enqueue(std::move(cmd));
         break;
     }
     case "Game/Command/NoReport"_hash: {
-        auto cmd = msg.asp.get<tks::NetExt>()->str1;
+        auto cmd = msg->asp.get<tks::NetExt>()->str1;
         this->bufferGameCmds.enqueue(std::move(cmd));
         break;
     }

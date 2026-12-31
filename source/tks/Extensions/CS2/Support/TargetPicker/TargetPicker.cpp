@@ -13,8 +13,8 @@ bool TargetPicker::Init() {
     return true;
 }
 
-void TargetPicker::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void TargetPicker::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "TargetPick/Check/SpecM4"_hash: {
         try {
             auto oSteam64UID = this->CS2Entitys->TryGetObservingSteam64UID();

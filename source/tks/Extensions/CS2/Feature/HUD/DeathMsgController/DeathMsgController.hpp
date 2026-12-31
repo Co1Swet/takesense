@@ -23,7 +23,7 @@ class DeathMsgController final :public CSModule<DeathMsgController> {
     void Menu();
     void HubPlayer(tks::Message* umsg);
     bool Init();
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
     bool ShouldShow(CS2::CGameEvent* pEvent);
     tks::Hook::Then OnPlayerDeath(RegContext* ctx);
 };

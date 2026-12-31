@@ -12,7 +12,7 @@ class GlowController final :public CSModule<GlowController> {
     TKSReflBool(disableGlow, true);
     
     bool Init()override;
-    void ProcessMsg(tks::Message& Msg)override;
+    void ProcessMsg(tks::Message* Msg)override;
     void HubPlayer(tks::Message* umsg);
     void HubTeam(tks::Message* umsg);
 

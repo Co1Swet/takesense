@@ -80,8 +80,8 @@ bool CameraSystem::Init() {
     return true;
 }
 
-void CameraSystem::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CameraSystem::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Global/Save"_hash: {
         this->PublishSync("CamSync/SaveAll"_hash);
         this->LogSucc("摄像机系统保存成功");

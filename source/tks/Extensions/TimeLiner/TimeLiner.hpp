@@ -16,7 +16,7 @@ class TimeLiner :public tks::Module<TimeLiner> {
     std::atomic<float> m_clickRatio = 0.0f;
     void Menu();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
     void UpdateTime();
     void UpdatePos();
     std::atomic<ITimeAdapter*> pActiveTimeAdapter = nullptr;

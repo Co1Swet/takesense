@@ -142,8 +142,8 @@ bool GlowController::Init() {
 }
 
 // ---------- 消息处理 ----------
-void GlowController::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void GlowController::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "Glow/Enable"_hash: {
         this->disableGlow.store(false);
         break;
@@ -153,13 +153,13 @@ void GlowController::ProcessMsg(tks::Message& Msg) {
         break;
     }
     case "Glow/Player/Set"_hash: {
-        auto&& [uid, color] = Msg.Access<Steam64UID, uint32_t>();   // color 已是 RGBA
+        auto&& [uid, color] = Msg->Access<Steam64UID, uint32_t>();   // color 已是 RGBA
         std::unique_lock lock(this->smutex);
         this->playerColors[uid] = color;
         break;
     }
     case "Glow/Player/Clear"_hash: {
-        auto&& [uid] = Msg.Access<Steam64UID>();
+        auto&& [uid] = Msg->Access<Steam64UID>();
         std::unique_lock lock(this->smutex);
         this->playerColors.erase(uid);
         break;
@@ -170,12 +170,12 @@ void GlowController::ProcessMsg(tks::Message& Msg) {
         break;
     }
     case "Glow/T/Set"_hash: {
-        auto&& [color] = Msg.Access<uint32_t>();                    // RGBA
+        auto&& [color] = Msg->Access<uint32_t>();                    // RGBA
         this->TColor.store(color);
         break;
     }
     case "Glow/CT/Set"_hash: {
-        auto&& [color] = Msg.Access<uint32_t>();
+        auto&& [color] = Msg->Access<uint32_t>();
         this->CTColor.store(color);
         break;
     }

@@ -29,8 +29,8 @@ bool TeamIDRenderController::Init() {
 
     return true;
 }
-void TeamIDRenderController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void TeamIDRenderController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "TeamID/HideEnemy/Enable"_hash:
         this->hideEnemyTeamID = true;
         break;

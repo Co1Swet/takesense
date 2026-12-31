@@ -36,16 +36,16 @@ bool SpeakingController::Init() {
     return true;
 }
 
-void SpeakingController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void SpeakingController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "PlayerVoice/EnableOne"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         this->checkList[uid] = true;
         this->LogSucc(std::format("已添加白名单：{}", uid));
         break;
     }
     case "PlayerVoice/DisableOne"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         this->checkList[uid] = false;
         this->LogSucc(std::format("已添加黑名单：{}", uid));
         break;

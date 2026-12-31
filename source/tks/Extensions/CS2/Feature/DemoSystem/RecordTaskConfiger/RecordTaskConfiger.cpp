@@ -27,6 +27,6 @@ bool RecordTaskConfiger::Init() {
     return true;
 }
 
-void RecordTaskConfiger::ProcessMsg(tks::Message& msg) {
+void RecordTaskConfiger::ProcessMsg(tks::Message* msg) {
     
 }

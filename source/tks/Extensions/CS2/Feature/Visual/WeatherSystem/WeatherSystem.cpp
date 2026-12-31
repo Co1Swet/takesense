@@ -33,8 +33,8 @@ bool WeatherSystem::Init() {
     return true;
 }
 static bool needBuild = false;
-void WeatherSystem::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void WeatherSystem::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Game/NewRound"_hash:
     case "Demo/GotoTick/Complete"_hash:
     case "Weather/Refresh"_hash: {

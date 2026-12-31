@@ -17,11 +17,11 @@ bool RecordingScheduler::Init() {
     return true;
 }
 
-void RecordingScheduler::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void RecordingScheduler::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Record/Unit/Request"_hash: {
-        auto&& [startTick, endTick, uid] = msg.Access<int, int, Steam64UID>();
-        auto pExt = msg.asp.get<tks::NetExt>();
+        auto&& [startTick, endTick, uid] = msg->Access<int, int, Steam64UID>();
+        auto pExt = msg->asp.get<tks::NetExt>();
         if (!pExt) {
             this->LogError("Record/Unit/Request 消息缺少 tks::NetExt 附加数据");
             return;

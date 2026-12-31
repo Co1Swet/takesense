@@ -8,5 +8,5 @@ class TeamIDRenderController final : public CSModule<TeamIDRenderController> {
 
     void Menu();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

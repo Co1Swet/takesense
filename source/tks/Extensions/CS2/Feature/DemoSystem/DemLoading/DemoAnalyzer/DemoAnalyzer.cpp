@@ -34,10 +34,10 @@ bool DemoAnalyzer::Init() {
     return true;
 }
 
-void DemoAnalyzer::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoAnalyzer::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Analyze"_hash: {
-        this->OnAnalyzeRequest(msg).Fire();
+        this->OnAnalyzeRequest(*msg).Fire();
         break;
     }
     default:

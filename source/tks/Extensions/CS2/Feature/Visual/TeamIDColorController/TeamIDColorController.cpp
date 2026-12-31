@@ -130,10 +130,10 @@ void TeamIDColorController::SetCTColor(uint8_t r, uint8_t g, uint8_t b, uint8_t 
     for (auto ptr : this->ctWashColors) ptr->color = rgba;
 }
 
-void TeamIDColorController::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void TeamIDColorController::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "TeamIDColor/T/Set"_hash: {
-        auto&& [rgba] = Msg.Access<uint32_t>();
+        auto&& [rgba] = Msg->Access<uint32_t>();
         // 大端 RGBA 消息：R=最高字节, G=次高, B=次低, A=最低
         uint8_t r = (rgba >> 24) & 0xFF;
         uint8_t g = (rgba >> 16) & 0xFF;
@@ -147,7 +147,7 @@ void TeamIDColorController::ProcessMsg(tks::Message& Msg) {
         break;
     }
     case "TeamIDColor/CT/Set"_hash: {
-        auto&& [rgba] = Msg.Access<uint32_t>();
+        auto&& [rgba] = Msg->Access<uint32_t>();
         uint8_t r = (rgba >> 24) & 0xFF;
         uint8_t g = (rgba >> 16) & 0xFF;
         uint8_t b = (rgba >> 8) & 0xFF;

@@ -33,8 +33,8 @@ bool tks::UISystem::Init() {
     return true;
 }
 
-void tks::UISystem::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void tks::UISystem::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "UISystem/Start"_hash: {
         this->rendEnable.store(true);
         this->LogInfo("已处理启动请求");

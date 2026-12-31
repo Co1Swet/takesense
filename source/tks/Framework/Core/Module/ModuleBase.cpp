@@ -82,7 +82,7 @@ void tks::ModuleBase::Update() {
             }
         }
         // 由于模块代码内聚，这里应当是不出现已经处理的情况
-        this->ProcessMsg(msg);
+        this->ProcessMsg(&msg);
     }
     // 处理 nullptr 条件（超时/取消）的 msg waiter
     toResume.clear();

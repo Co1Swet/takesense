@@ -10,6 +10,6 @@ class CS2BootLoader final : public tks::Module<CS2BootLoader> {
     bool LaunchAndInject()const;
 
     void Window(tks::UICoordinator* uico);
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
     bool Init()override;
 };

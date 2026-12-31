@@ -11,5 +11,5 @@ class PassRecordMaker final :public DemModule<PassRecordMaker> {
     tks::CoTask OnUID(Steam64UID uid);
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

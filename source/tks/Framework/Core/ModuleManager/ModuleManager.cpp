@@ -18,9 +18,9 @@ bool tks::Framework::ModuleManager::Init() {
         });
     return true;
 }
-void tks::Framework::ModuleManager::ProcessMsg(tks::Message& msg) {
+void tks::Framework::ModuleManager::ProcessMsg(tks::Message* msg) {
     std::unique_lock lock(this->smutex);
-    switch (msg.type) {
+    switch (msg->type) {
     case "ModuleManager/ModuleInfo/Request"_hash: {
         auto [response, rp] = tks::Message::Create<ModuleInfo>("ModuleManager/ModuleInfo/Response"_hash);
         for (const auto& [name, handle] : this->nameToHandleMap) {

@@ -10,5 +10,5 @@ class ReShowSpeaker final :public CSModule<ReShowSpeaker> {
 
     std::unique_ptr<tks::Hook> hkPos_ifShowSpeaker = nullptr;
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

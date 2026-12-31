@@ -46,8 +46,8 @@ bool MapManifest::Init() {
     return true;
 }
 
-void MapManifest::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void MapManifest::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "MapRemap/Set"_hash: {
         std::unique_lock lock(this->smutex);
         this->errorLoadings.clear();

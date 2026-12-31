@@ -128,12 +128,12 @@ bool MapState::Init() {
 
     return true;
 }
-void MapState::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void MapState::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "MapRemap/Set"_hash: {
-        auto pNetExt = msg.asp.get<tks::NetExt>();
+        auto pNetExt = msg->asp.get<tks::NetExt>();
         if (!pNetExt)return this->LogError("载荷异常");
-        auto&& [enabled] = msg.Access<bool>();
+        auto&& [enabled] = msg->Access<bool>();
         std::unique_lock lock(this->smutex);
         auto& remaps = this->remapInfos[pNetExt->str1];
         auto it = std::find_if(remaps.begin(), remaps.end(), [&](const auto& remap) {

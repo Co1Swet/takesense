@@ -16,7 +16,7 @@ class CamMacroManager final :public CamSysModule<CamMacroManager> {
     void CamMacroDebugWindow(const CamMacro* pMacro)const;
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 
     CamMacro* FindCamMacro(const std::string& name);
 

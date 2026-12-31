@@ -82,8 +82,8 @@ bool TimeLiner::Init() {
     return true;
 }
 
-void TimeLiner::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void TimeLiner::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "TimeLine/Show/Toggle"_hash: {
         this->showWindow = !this->showWindow.load();
         break;

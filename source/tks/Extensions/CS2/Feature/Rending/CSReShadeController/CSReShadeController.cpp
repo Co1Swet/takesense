@@ -48,8 +48,8 @@ bool CSReShadeController::Init() {
     return true;
 }
 
-void CSReShadeController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CSReShadeController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "ReShade/On"_hash: {
         auto pBridge = this->pCSReShadeBridge.load(std::memory_order_acquire);
         if (!pBridge) return this->LogError("已忽略On指令，因为ReShade未连接！");

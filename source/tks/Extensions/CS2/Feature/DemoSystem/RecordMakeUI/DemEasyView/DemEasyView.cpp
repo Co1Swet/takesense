@@ -87,13 +87,13 @@ bool DemEasyView::Init() {
     return true;
 }
 
-void DemEasyView::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemEasyView::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/SetLocalSteam"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         this->localUid = uid;
         std::unique_lock lock(this->smutex);
-        this->localName = msg.asp.get<tks::NetExt>()->str1;
+        this->localName = msg->asp.get<tks::NetExt>()->str1;
         break;
     }
     }

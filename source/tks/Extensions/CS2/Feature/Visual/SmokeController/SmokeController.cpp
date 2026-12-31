@@ -96,16 +96,16 @@ bool SmokeController::Init() {
     return true;
 }
 
-void SmokeController::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void SmokeController::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "Smoke/Player/Set"_hash: {
-        auto&& [uid, color] = Msg.Access<Steam64UID, uint32_t>();
+        auto&& [uid, color] = Msg->Access<Steam64UID, uint32_t>();
         std::unique_lock lock(this->smutex);
         this->playerColors[uid] = color;
         break;
     }
     case "Smoke/Player/Clear"_hash: {
-        auto&& [uid] = Msg.Access<Steam64UID>();
+        auto&& [uid] = Msg->Access<Steam64UID>();
         std::unique_lock lock(this->smutex);
         this->playerColors.erase(uid);
         break;
@@ -116,13 +116,13 @@ void SmokeController::ProcessMsg(tks::Message& Msg) {
         break;
     }
     case "Smoke/Team/Set"_hash: {
-        auto&& [color, team] = Msg.Access<uint32_t, CS2::ui8TeamNum>();
+        auto&& [color, team] = Msg->Access<uint32_t, CS2::ui8TeamNum>();
         std::unique_lock lock(this->smutex);
         this->teamColors[team] = color;
         break;
     }
     case "Smoke/Team/Clear"_hash: {
-        auto&& [team] = Msg.Access<CS2::ui8TeamNum>();
+        auto&& [team] = Msg->Access<CS2::ui8TeamNum>();
         std::unique_lock lock(this->smutex);
         this->teamColors.erase(team);
         break;

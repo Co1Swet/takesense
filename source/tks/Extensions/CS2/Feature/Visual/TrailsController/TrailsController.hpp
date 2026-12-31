@@ -29,5 +29,5 @@ class TrailsController final :public CSModule<TrailsController> {
     void HubPlayer(tks::Message* umsg);
     void HubTeam(tks::Message* umsg);
     void Menu();
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 };

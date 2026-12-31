@@ -29,10 +29,10 @@ bool DemoJSONReader::Init() {
     return true;
 }
 
-void DemoJSONReader::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoJSONReader::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/JSON/Read"_hash: {
-        this->OnJSONMsg(msg);
+        this->OnJSONMsg(*msg);
         break;
     }
     }

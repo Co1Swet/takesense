@@ -133,9 +133,9 @@ class DemoSystem final :public CSModule<DemoSystem> {
 
     void Window(tks::UICoordinator* uico);
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 
-    void OnInfoLoad(tks::Message& msg);
+    void OnInfoLoad(tks::Message* msg);
 public:
     std::shared_ptr<std::pair<std::string, std::string>> GetCurrentOperatingDemo()const;
     std::shared_ptr<std::pair<std::string, std::string>> GetCurrentPlayingDemo()const;

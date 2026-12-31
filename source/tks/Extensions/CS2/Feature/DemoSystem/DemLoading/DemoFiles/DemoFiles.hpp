@@ -13,5 +13,5 @@ class DemoFiles :public DemModule<DemoFiles> {
 
     void Menu();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 };

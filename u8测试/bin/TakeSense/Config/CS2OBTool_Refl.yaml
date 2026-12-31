@@ -7,7 +7,7 @@ VarReflSystem.showWindow: false
 MessageManager.showWindow: false
 UICoordinator.showWindow: false
 UISystem.showWindow: false
-UISystem.ifDrawMid: true
+UISystem.ifDrawMid: false
 TaskSystem.showWindow: false
 Logger.showWindow: false
 Debugger.showWindow: false

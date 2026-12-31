@@ -34,5 +34,5 @@ class TeamIDColorController final : public CSModule<TeamIDColorController> {
 
     void HubTeam(tks::Message* umsg);
     bool Init() override;
-    void ProcessMsg(tks::Message& Msg) override;
+    void ProcessMsg(tks::Message* Msg) override;
 };

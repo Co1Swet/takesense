@@ -27,8 +27,8 @@ bool FreeCameraController::Init() {
     return true;
 }
 
-void FreeCameraController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void FreeCameraController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "FreeCamCtrl/Toggle"_hash: {
         bool currentEnable = this->EnableControl.load(std::memory_order_acquire);
         if (currentEnable == false) {

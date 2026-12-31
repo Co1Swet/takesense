@@ -14,10 +14,10 @@ bool ObserverController::Init() {
     return true;
 }
 
-void ObserverController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void ObserverController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Observe/SpecSteam64UID"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         this->SpecSteam64UID(uid);
         break;
     }

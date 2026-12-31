@@ -40,10 +40,10 @@ bool DemoSystem::Init() {
     return true;
 }
 
-void DemoSystem::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemoSystem::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Play"_hash: {
-        auto pExt = msg.asp.get<tks::NetExt>();
+        auto pExt = msg->asp.get<tks::NetExt>();
         auto& key = pExt->str1;
         auto& demoName = pExt->str2;
         auto o = this->Path()->PathGetFromKey(key);
@@ -53,7 +53,7 @@ void DemoSystem::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/SetPlaying"_hash: {
-        auto pExt = msg.asp.get<tks::NetExt>();
+        auto pExt = msg->asp.get<tks::NetExt>();
         const auto& key = pExt->str1;
         const auto& demoName = pExt->str2;
         this->currentPlayingDemo = std::make_shared<std::pair<std::string, std::string>>(key, demoName);
@@ -69,7 +69,7 @@ void DemoSystem::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/SetOperating"_hash: {
-        auto pExt = msg.asp.get<tks::NetExt>();
+        auto pExt = msg->asp.get<tks::NetExt>();
         const auto& key = pExt->str1;
         const auto& demoName = pExt->str2;
         this->currentOperatingDemo =
@@ -78,9 +78,9 @@ void DemoSystem::ProcessMsg(tks::Message& msg) {
     }
     }
 }
-void DemoSystem::OnInfoLoad(tks::Message& msg) {
+void DemoSystem::OnInfoLoad(tks::Message* msg) {
     std::unique_lock lock(this->smutex);
-    auto pDemoInfo = msg.asp.get<Demo::Info>();
+    auto pDemoInfo = msg->asp.get<Demo::Info>();
     if(!pDemoInfo){
         this->LogError("Demo/Info/Load 消息中缺少 Demo::Info");
         return;

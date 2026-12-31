@@ -40,10 +40,10 @@ bool tks::VarReflSystem::Init() {
 
     return true;
 }
-void tks::VarReflSystem::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void tks::VarReflSystem::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "VarRefl/Override"_hash: {
-        auto pNetExt = msg.asp.get<tks::NetExt>();
+        auto pNetExt = msg->asp.get<tks::NetExt>();
         if (!pNetExt) {
             this->LogError(std::format("VarRefl/Override 缺乏 NetExt 负载"));
             break;

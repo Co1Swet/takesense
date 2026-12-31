@@ -41,7 +41,7 @@ class SkyController final : public CSModule<SkyController> {
 
     void Menu();
     bool Init() override;
-    void ProcessMsg(tks::Message& msg) override;
+    void ProcessMsg(tks::Message* msg) override;
     void HandleOnCmd();
     tks::Hook::Then HandleForceUpdateSkybox(CS2::C_EnvSky* pEnvSky);
 };

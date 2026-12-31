@@ -17,7 +17,7 @@ class CamPackManager final :public CamSysModule<CamPackManager>, public WebSocke
     void UI()const;
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 
     std::shared_ptr<CamPack> FindCamPack(const std::string& name);
 

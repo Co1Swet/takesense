@@ -121,8 +121,8 @@ bool CS2Test::Init() {
     return true;
 }
 
-void CS2Test::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CS2Test::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Core/Tick30min"_hash: {
         //this->AsyncCommand("playdemo 111");
         break;

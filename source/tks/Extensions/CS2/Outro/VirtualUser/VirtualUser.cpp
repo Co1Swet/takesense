@@ -27,9 +27,9 @@ void VirtualUser::Main() {
     return;
 }
 
-void VirtualUser::ProcessMsg(tks::Message& Msg) {
+void VirtualUser::ProcessMsg(tks::Message* Msg) {
     if (!this->enabled.load(std::memory_order_acquire))return;
-    switch (Msg.type) {
+    switch (Msg->type) {
     case "Game/NewRound"_hash: {
         this->LogInfo("接收到新回合信息");
         break;

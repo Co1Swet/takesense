@@ -191,8 +191,8 @@ tks::Hook::Then TrailsController::HandleOnUpdate(CS2::C_BaseCSGrenadeProjectile*
     return tks::Hook::Then::Return;
 }
 
-void TrailsController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void TrailsController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Trails/Enable"_hash: {
         this->trailsEnable = true;
         break;
@@ -202,7 +202,7 @@ void TrailsController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Trails/Player/Set"_hash: {
-        auto&& [uid, rgba] = msg.Access<Steam64UID, uint32_t>();
+        auto&& [uid, rgba] = msg->Access<Steam64UID, uint32_t>();
         std::unique_lock lock(this->smutex);
         tks::ColorTran tran;
         tran.PraseU255RGBA(rgba);
@@ -212,7 +212,7 @@ void TrailsController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Trails/Player/Clear"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         std::unique_lock lock(this->smutex);
         this->playerColors.erase(uid);
         break;
@@ -223,7 +223,7 @@ void TrailsController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Trails/T/Set"_hash: {
-        auto&& [rgba] = msg.Access<uint32_t>();
+        auto&& [rgba] = msg->Access<uint32_t>();
         std::unique_lock lock(this->smutex);
         tks::ColorTran tran;
         tran.PraseU255RGBA(rgba);
@@ -233,7 +233,7 @@ void TrailsController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Trails/CT/Set"_hash: {
-        auto&& [rgba] = msg.Access<uint32_t>();
+        auto&& [rgba] = msg->Access<uint32_t>();
         std::unique_lock lock(this->smutex);
         tks::ColorTran tran;
         tran.PraseU255RGBA(rgba);
@@ -266,7 +266,7 @@ void TrailsController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Trails/Prop"_hash: {
-        auto&& [lifetime, width, alpha] = msg.Access<float, float, float>();
+        auto&& [lifetime, width, alpha] = msg->Access<float, float, float>();
         ParticleProp newProp{ lifetime, width, alpha };
         std::unique_lock lock(this->smutex);
         this->prop = newProp;

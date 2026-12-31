@@ -32,7 +32,7 @@ class HookConsole final :public CSModule<HookConsole> {
     void OnMainLoop();
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
 public:
     moodycamel::ConcurrentQueue<std::string>bufferGameCmds;
     

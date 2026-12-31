@@ -6,5 +6,5 @@ class DemEasyView final :public DemModule<DemEasyView> {
     std::string localName{};
     void Window();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 };

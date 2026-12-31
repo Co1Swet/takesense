@@ -28,8 +28,8 @@ bool CSDemoController::Init() {
     return true;
 }
 
-void CSDemoController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CSDemoController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/PrevRound"_hash: {
         const int round = this->currentRound.load(std::memory_order_acquire);
         this->GotoRound(round - 1);
@@ -41,7 +41,7 @@ void CSDemoController::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/GotoRound"_hash: {
-        auto&& [round] = msg.Access<int>();
+        auto&& [round] = msg->Access<int>();
         this->GotoRound(round);
         break;
     }

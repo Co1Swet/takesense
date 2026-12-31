@@ -11,8 +11,8 @@ bool MediaRunningState::Init() {
 
     return true;
 }
-void MediaRunningState::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void MediaRunningState::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Media/Record/Stop"_hash:
         this->MediaSystemGlobalWorkFlag = false;
         this->PublishSync("Media/Record/Stop/FastNotify"_hash);

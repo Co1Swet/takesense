@@ -6,7 +6,7 @@
 class WeatherSystem final :public CSModule<WeatherSystem> {
 
     bool Init()override;
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
     void OnStage();
     void Menu(tks::UICoordinator* uico);
 };

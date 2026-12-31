@@ -9,7 +9,7 @@ namespace tks {
         ghc::filesystem::path pthCfg{};
 
         bool Init()override;
-        void ProcessMsg(tks::Message& msg)override;
+        void ProcessMsg(tks::Message* msg)override;
         bool Deinit()override;
 
         void TrySetVarValue(const std::string& key, const std::string& value);

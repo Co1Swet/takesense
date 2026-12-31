@@ -21,7 +21,7 @@ class MediaRecorder final :public MediaModule<MediaRecorder> {
     bool StopRecording();
     void CaptureCallback();
     void Encode();
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
     void Main();
     void WritePacket();
 

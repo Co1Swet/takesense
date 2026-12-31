@@ -30,19 +30,19 @@ bool DemRecordPassManager::Init() {
     return true;
 }
 
-void DemRecordPassManager::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DemRecordPassManager::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Record/Enqueue"_hash: {
-        auto task = std::move(*msg.asp.get<Demo::Record::Task>());
+        auto task = std::move(*msg->asp.get<Demo::Record::Task>());
         this->AddTask(std::move(task));
         break;
     }
     case "Demo/Record/Remove"_hash: {
-        this->OnRemove(msg);
+        this->OnRemove(*msg);
         break;
     }
     case "Demo/Record/RemovePass"_hash: {
-        this->OnRemovePass(msg);
+        this->OnRemovePass(*msg);
         break;
     }
     case "Demo/Record/Clear"_hash: {
@@ -53,11 +53,11 @@ void DemRecordPassManager::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "Demo/Record/Commit/All"_hash: {
-        this->OnCommitAll(msg);
+        this->OnCommitAll(*msg);
         break;
     }
     case "Demo/Record/Commit"_hash: {
-        this->OnCommit(msg);
+        this->OnCommit(*msg);
         break;
     }
     }

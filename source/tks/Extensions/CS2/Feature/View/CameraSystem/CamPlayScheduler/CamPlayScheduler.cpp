@@ -25,9 +25,9 @@ bool CamPlayScheduler::Init() {
     return true;
 }
 
-void CamPlayScheduler::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
-    case "CamPlay/Request"_hash:return this->OnCamPlayRequest(msg);
+void CamPlayScheduler::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
+    case "CamPlay/Request"_hash:return this->OnCamPlayRequest(*msg);
     case "CamPlay/Clear"_hash: {
         for (auto it = this->playslots.begin();it != this->playslots.end();) {
             if (it->isActiveMode) {

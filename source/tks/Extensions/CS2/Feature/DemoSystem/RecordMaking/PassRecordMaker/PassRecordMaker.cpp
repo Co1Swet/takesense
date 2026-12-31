@@ -43,10 +43,10 @@ bool PassRecordMaker::Init() {
     return true;
 }
 
-void PassRecordMaker::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) { 
+void PassRecordMaker::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/Record/Make/Auto"_hash: {
-        auto r = this->ParseDemoPath(msg);
+        auto r = this->ParseDemoPath(*msg);
         if (!r) {
             auto&& [key, name, error] = r.error();
             this->LogError(std::format("无法根据规则自动生成 {}\\{}：{}", key, name, error));
@@ -57,7 +57,7 @@ void PassRecordMaker::ProcessMsg(tks::Message& msg) {
         break;
     }
     case "CS/LocalPlayerUID"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         this->OnUID(uid).Fire();
         break;
     }

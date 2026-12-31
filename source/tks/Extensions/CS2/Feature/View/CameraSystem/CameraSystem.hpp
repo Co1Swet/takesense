@@ -20,7 +20,7 @@ class CameraSystem final :public CSModule<CameraSystem>, public CSViewControlMix
     class CamPackManager* pCamPackManager = nullptr;
     class CamPlayScheduler* pCamPlayScheduler = nullptr;
     
-    void ProcessMsg(tks::Message& msg)override;
+    void ProcessMsg(tks::Message* msg)override;
     void Window(tks::UICoordinator* uico);
     bool Init()override;
     bool HandleUpdateCSView(CS2::CViewSetup* viewSetup, const int& num, bool& camLeavePlayer)override;    

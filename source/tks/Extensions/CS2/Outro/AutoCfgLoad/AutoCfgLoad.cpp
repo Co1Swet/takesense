@@ -37,8 +37,8 @@ void AutoCfgLoad::Main() {
     this->lastDemoTick = this->CS2Time->GetDemoTick();
 }
 
-void AutoCfgLoad::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void AutoCfgLoad::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "Demo/SetPlaying"_hash: {
         static bool first = true;
         if (first) {

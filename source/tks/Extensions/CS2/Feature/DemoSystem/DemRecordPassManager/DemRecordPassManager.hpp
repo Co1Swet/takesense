@@ -16,7 +16,7 @@ class DemRecordPassManager final :public DemModule<DemRecordPassManager> {
 
     void Window();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 
     void AddTask(Demo::Record::Task&& task);
     void OnRemove(tks::Message& msg);

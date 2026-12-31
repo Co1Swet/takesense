@@ -124,17 +124,17 @@ bool DeathMsgController::Init() {
     return true;
 }
 
-void DeathMsgController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void DeathMsgController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "DeathMsg/Filter/Add"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         if (uid == 0) break;
         std::unique_lock lock(this->smutex);
         this->whitelist.insert(uid);
         break;
     }
     case "DeathMsg/Filter/Remove"_hash: {
-        auto&& [uid] = msg.Access<Steam64UID>();
+        auto&& [uid] = msg->Access<Steam64UID>();
         std::unique_lock lock(this->smutex);
         this->whitelist.erase(uid);
         break;

@@ -25,8 +25,8 @@ bool AutoAim::Init() {
     return true;
 }
 
-void AutoAim::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void AutoAim::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "AutoAim/Enable"_hash: {
         if (this->pTargetPicker->UpdateTarget()) {
             this->enable = true;

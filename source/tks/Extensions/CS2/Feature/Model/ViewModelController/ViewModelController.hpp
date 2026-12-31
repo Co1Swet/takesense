@@ -21,5 +21,5 @@ class ViewModelController final :public CSModule<ViewModelController> {
     void Menu();
     void MenuPlayer(tks::Message* umsg);
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 };

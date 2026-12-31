@@ -81,14 +81,14 @@ bool CS2BootLoader::Init() {
     return true;
 }
 
-void CS2BootLoader::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void CS2BootLoader::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "CS2BootLoader/Launch"_hash: {
         this->LaunchAndInject();
         break;
     }
     case "CS2BootLoader/PathUpdate"_hash: {
-        auto* pNetExt = msg.asp.get<tks::NetExt>();
+        auto* pNetExt = msg->asp.get<tks::NetExt>();
         this->gamePath = std::make_shared<std::string>(pNetExt->str1);
         break;
     }

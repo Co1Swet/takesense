@@ -108,8 +108,8 @@ bool ViewModelController::Init() {
     return true;
 }
 
-void ViewModelController::ProcessMsg(tks::Message& msg) {
-    switch (msg.type) {
+void ViewModelController::ProcessMsg(tks::Message* msg) {
+    switch (msg->type) {
     case "ViewModel/EnableAll"_hash: {
         this->enableX = true;
         this->enableY = true;

@@ -26,7 +26,7 @@ class CSReShadeController final :public CSModule<CSReShadeController> {
 
     void Menu()const;
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
 
     void InitInterface();
 

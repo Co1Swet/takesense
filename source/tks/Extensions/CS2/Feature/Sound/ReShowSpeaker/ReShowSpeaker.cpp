@@ -37,8 +37,8 @@ bool ReShowSpeaker::Init() {
     return true;
 }
 
-void ReShowSpeaker::ProcessMsg(tks::Message& msg) {
-    switch (msg.type){
+void ReShowSpeaker::ProcessMsg(tks::Message* msg) {
+    switch (msg->type){
     case "ClearAllSpeakStatus"_hash: {
         auto voiceStatus = this->pFuncGetVoiceStatus();
         if (!voiceStatus) return;

@@ -49,10 +49,10 @@ bool SysController::Init() {
     return true;
 }
 
-void SysController::ProcessMsg(tks::Message& Msg) {
-    switch (Msg.type) {
+void SysController::ProcessMsg(tks::Message* Msg) {
+    switch (Msg->type) {
     case "ModuleManager/ModuleInfo/Response"_hash: {
-        auto* pInfo = Msg.asp.get<ModuleInfo>();
+        auto* pInfo = Msg->asp.get<ModuleInfo>();
         this->LogInfo("检测到以下注册模块");
         for (auto& [name, handle] : pInfo->Info) {
             this->LogInfo(std::string(name));

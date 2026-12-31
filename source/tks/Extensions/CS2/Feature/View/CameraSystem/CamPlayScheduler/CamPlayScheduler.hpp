@@ -24,7 +24,7 @@ class CamPlayScheduler final :public CamSysModule<CamPlayScheduler> {
 
     void DrawPlayCamera();
     bool Init()override;
-    void ProcessMsg(tks::Message& msg);
+    void ProcessMsg(tks::Message* msg);
     
     void OnCamPlayRequest(tks::Message& msg);
 public:
