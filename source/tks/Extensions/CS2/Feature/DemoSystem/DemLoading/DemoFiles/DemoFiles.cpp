@@ -1,4 +1,5 @@
 #include "DemoFiles.hpp"
+#include <unordered_set>
 
 void DemoFiles::Menu() {
     std::unique_lock lock(this->smutex);
@@ -134,6 +135,10 @@ void DemoFiles::ProcessMsg(tks::Message* msg) {
     switch (msg->type) {
     case "Demo/Refresh"_hash: {
         std::unique_lock lock(this->smutex);
+        std::unordered_set<std::string> selected;
+        for (const auto& file : this->demoFiles) {
+            if (file.beChoosing) selected.insert(file.demoName);
+        }
         this->demoFiles.clear();
         // 扫描来自CS2的Demo文件夹，寻找所有的 .dem 文件，并使用kGAMEDEMOS作为kDir
         for (const auto& entry : fs::directory_iterator(this->CS2Paths->demo)) {
@@ -141,6 +146,7 @@ void DemoFiles::ProcessMsg(tks::Message* msg) {
             DemoFile demFile{};
             demFile.kDir = "kGAMEDEMOS";
             demFile.demoName = entry.path().stem().string();
+            demFile.beChoosing = selected.contains(demFile.demoName);
             if (fs::exists(this->dirData / (demFile.demoName + ".json"))) {
                 demFile.analyzed = true;
             }
