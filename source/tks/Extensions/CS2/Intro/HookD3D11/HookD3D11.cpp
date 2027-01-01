@@ -5,7 +5,8 @@ bool HookD3D11::Init() {
     this->pGraphicsManager = this->FindModule<tks::GraphicsManager>();
 
     this->SubscribeSync("Hook/LoadLibraryExW/rendersystemdx11.dll", [](tks::Message& msg) {
-        auto target = ins->CS2->rendersystemdx11.GetTextRegion().FindRegion(CS2::Signatures::Render::Pos_Call_Present).Data();
+        auto target = ins->CS2->rendersystemdx11.GetTextRegion()
+            .FindRegion(CS2::Signatures::Render::Pos_Call_Present).Data();
 
         ins->hkPosCallPresent = tks::Hook::Create(target, [](tks::Hook* hk, RegContext* ctx) {
             static std::atomic<int> i = 0;

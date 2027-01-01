@@ -18,9 +18,9 @@ using tks::Framework::CreateModule;
 
 tks::Framework::ModuleManager& CreateCS2IntroModules(tks::Framework::ModuleManager& manager) {
     manager
+        | CreateModule<CS2Wrapper>
         | CreateModule<HookWindow>
         | CreateModule<HookD3D11>
-        | CreateModule<CS2Wrapper>
         | CreateModule<GFuncBind>
         | CreateModule<HookDemo>
         | CreateModule<ClientEntitySystem>
