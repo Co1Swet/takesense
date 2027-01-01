@@ -9,7 +9,7 @@ static CS2::PPOG::InitializeNewParticles_t rawInitializeNewParticles = nullptr;
 
 bool PPOGTransform::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/particles.dll", [](auto&&...) {
-        auto particles_dll = tks::Memory::DllModule(L"particles.dll");
+        auto& particles_dll = ins->CS2->particles;
         auto target = particles_dll.GetTextRegion().FindRegion(CS2::Signatures::Particle::Pos_PPOG_Load).Data();
 
         void** rawVtable = (void**)Afx::BinUtils::FindClassVtable(particles_dll.hModule,

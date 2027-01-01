@@ -19,8 +19,7 @@ CS2::CGameTrace::CGameTrace() {
 bool Physics::Init() {
 
     this->SubscribeSync("Hook/LoadLibraryExW/particles.dll", [](auto&&...) {
-        auto particles_dll = tks::Memory::DllModule(L"particles.dll");
-        pCGameTrace_InitForParticle = (CGameTrace_InitForParticle_t)particles_dll.GetTextRegion()
+        pCGameTrace_InitForParticle = (CGameTrace_InitForParticle_t)ins->CS2->particles.GetTextRegion()
             .FindRegion(CS2::Signatures::Physics::CGameTrace_InitForParticle).Data();
         });
 

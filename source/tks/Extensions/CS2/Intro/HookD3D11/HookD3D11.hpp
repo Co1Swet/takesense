@@ -3,8 +3,7 @@
 #include <tks/Extensions/GraphicsManager/GraphicsManager.hpp>
 #include <tks/Utils/MemInsights/RetEditor/RetEditor.hpp>
 
-class HookD3D11 final : public tks::Module<HookD3D11>, public HookMixin<HookD3D11> {
-    tks::Memory::DllModule rendersystemdx11{};
+class HookD3D11 final : public CSModule<HookD3D11> {
     tks::GraphicsManager* pGraphicsManager = nullptr;
     std::atomic<bool> needUpdate = true;
 

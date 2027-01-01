@@ -4,6 +4,8 @@
 #include <Feature/Rending/CloudController/CloudController.hpp>
 #include <Feature/Rending/CSReShadeController/CSReShadeController.hpp>
 
+//16DE0
+
 bool RendCtrlCenter::Init() {
     this->pSceneSystem = this->FindModule<SceneSystem>();
     this->pRendCtrlAPI = this->FindModule<RendCtrlAPI>();
@@ -11,8 +13,7 @@ bool RendCtrlCenter::Init() {
     this->pCSReShadeController = this->FindModule<CSReShadeController>();
 
     this->SubscribeSync("Hook/LoadLibraryExW/rendersystemdx11.dll", [](tks::Message& msg) {
-        auto rendersystemdx11 = tks::Memory::DllModule(L"rendersystemdx11.dll");
-        auto pCommit = (uint8_t*)rendersystemdx11.GetTextRegion()
+        auto pCommit = (uint8_t*)ins->CS2->rendersystemdx11.GetTextRegion()
             .FindRegion(CS2::Signatures::Render::Func_SoftwareCommandList_Commit).Data();
         ins->hkCommit = tks::Hook::Create(pCommit, [](tks::Hook* hk, RegContext* ctx) {
             return ins->OnCommit(hk, ctx);

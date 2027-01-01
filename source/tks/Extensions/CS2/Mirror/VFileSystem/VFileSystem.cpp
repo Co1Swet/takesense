@@ -3,8 +3,7 @@
 
 bool VFileSystem::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/filesystem_stdio.dll", [](auto&&...) {
-        ins->filesystem_stdio = tks::Memory::DllModule(L"filesystem_stdio.dll");
-        ins->pGameVFileSystem = (void*)(ins->filesystem_stdio.GetBaseAddress() +
+        ins->pGameVFileSystem = (void*)(ins->CS2->filesystem_stdio.GetBaseAddress() +
             cs2_dumper::interfaces::filesystem_stdio_dll::VFileSystem017);
         });
 

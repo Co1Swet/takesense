@@ -3,8 +3,7 @@
 
 bool ParticleSystemMgr::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/particles.dll", [](auto&&...) {
-        ins->particles = tks::Memory::DllModule(L"particles.dll");
-        ins->pGameParticleSystemMgr = (void*)(ins->particles.GetBaseAddress() +
+        ins->pGameParticleSystemMgr = (void*)(ins->CS2->particles.GetBaseAddress() +
             cs2_dumper::interfaces::particles_dll::ParticleSystemMgr003);
         });
 

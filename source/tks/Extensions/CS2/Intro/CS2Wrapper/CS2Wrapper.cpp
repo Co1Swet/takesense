@@ -16,6 +16,21 @@ bool CS2Wrapper::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/resourcesystem.dll", [](tks::Message& msg) {
         ins->resourcesystem = tks::Memory::DllModule(L"resourcesystem.dll");
         });
+    this->SubscribeSync("Hook/LoadLibraryExW/rendersystemdx11.dll", [](tks::Message& msg) {
+        ins->rendersystemdx11 = tks::Memory::DllModule(L"rendersystemdx11.dll");
+        });
+    this->SubscribeSync("Hook/LoadLibraryExW/particles.dll", [](tks::Message& msg) {
+        ins->particles = tks::Memory::DllModule(L"particles.dll");
+        });
+    this->SubscribeSync("Hook/LoadLibraryExW/materialsystem2.dll", [](tks::Message& msg) {
+        ins->materialsystem2 = tks::Memory::DllModule(L"materialsystem2.dll");
+        });
+    this->SubscribeSync("Hook/LoadLibraryExW/filesystem_stdio.dll", [](tks::Message& msg) {
+        ins->filesystem_stdio = tks::Memory::DllModule(L"filesystem_stdio.dll");
+        });
+    this->SubscribeSync("Hook/LoadLibraryExW/server.dll", [](tks::Message& msg) {
+        ins->server = tks::Memory::DllModule(L"server.dll");
+        });
 
     this->SendTask("CSControl", "Update", []()->bool {
         ins->Update();

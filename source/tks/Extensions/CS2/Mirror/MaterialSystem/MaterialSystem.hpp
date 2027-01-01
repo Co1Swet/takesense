@@ -11,7 +11,6 @@ namespace CS2 {
 
 class MaterialSystem final :public CSModule<MaterialSystem> {
     void* pGameMaterialSystem = nullptr;
-    tks::Memory::DllModule materialsystem2{};
     bool Init()override;
 public:
     void* FindMaterial(CS2::CMaterial2*** out, const char* materialName);

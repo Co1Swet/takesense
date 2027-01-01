@@ -17,11 +17,16 @@ class CS2Wrapper final :public tks::Module<CS2Wrapper>, public HookMixin<CS2Wrap
 public:
     CS2::Module::Client client{};
     CS2::Module::engine2 engine2{};
+    tks::Memory::DllModule server{};
 
     tks::Memory::DllModule tier0{};
     tks::Memory::DllModule panorama{};
     tks::Memory::DllModule scenesystem{};
     tks::Memory::DllModule resourcesystem{};
+    tks::Memory::DllModule rendersystemdx11{};
+    tks::Memory::DllModule particles{};
+    tks::Memory::DllModule materialsystem2{};
+    tks::Memory::DllModule filesystem_stdio{};
 
     void* pSource2Client002 = nullptr;
     void* Source2EngineToClient001 = nullptr;

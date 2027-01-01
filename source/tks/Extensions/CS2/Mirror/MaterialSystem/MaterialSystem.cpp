@@ -3,8 +3,7 @@
 
 bool MaterialSystem::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/materialsystem2.dll", [](tks::Message& msg) {
-        ins->materialsystem2 = tks::Memory::DllModule(L"materialsystem2.dll");
-        ins->pGameMaterialSystem = (void*)(ins->materialsystem2.GetBaseAddress() +
+        ins->pGameMaterialSystem = (void*)(ins->CS2->materialsystem2.GetBaseAddress() +
             cs2_dumper::interfaces::materialsystem2_dll::VMaterialSystem2_001);
         });
     

@@ -17,7 +17,6 @@ class VFileSystem final :public CSModule<VFileSystem> {
     using AddSearchPath_t = void(*)(void* pThisconst, const char* pPath, const char* pathID,
         SearchPathAdd_t addType, SearchPathPriority_t priority, int unk);
 
-    tks::Memory::DllModule filesystem_stdio{};
     void* pGameVFileSystem = nullptr;
 
     bool Init()override;
