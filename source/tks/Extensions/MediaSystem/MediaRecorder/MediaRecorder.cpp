@@ -6,10 +6,9 @@
 
 void MediaRecorder::CaptureCallback() {
     ImGui::GetBackgroundDrawList()->AddCallback(
-        [](const ImDrawList*, const ImDrawCmd* cmd) {
-            auto pThis = static_cast<MediaRecorder*>(cmd->UserCallbackData);
-            pThis->PublishSync("MediaSync/PresentCallback"_hash);
-        }, this, 0);
+        [](const ImDrawList*, const ImDrawCmd*) {
+            ins->PublishSync("MediaSync/PresentCallback"_hash);
+        });
 }
 
 void MediaRecorder::Menu() {

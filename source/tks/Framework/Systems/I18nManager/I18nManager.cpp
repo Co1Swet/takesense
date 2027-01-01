@@ -3,10 +3,6 @@
 #include <tks/Framework/Base/yaml.hpp>
 #include <stack>
 
-tks::I18nManager::I18nManager() {
-    this->pThis = this;
-}
-
 bool tks::I18nManager::Init() {
     auto path = this->Path()->PathGetForShared("Config");
     auto filePath = path / "lan.yaml";
@@ -21,7 +17,7 @@ bool tks::I18nManager::Init() {
 }
 
 std::string I18n(const std::string& key) {
-    return tks::I18nManager::pThis->Get(key);
+    return tks::I18nManager::GetInstance().Get(key);
 }
 
 void tks::I18nManager::LoadYaml(const YAML::Node& node, const std::string& key) {

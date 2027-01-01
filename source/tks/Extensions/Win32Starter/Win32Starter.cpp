@@ -1,22 +1,17 @@
 #include "Win32Starter.hpp"
 #pragma comment(lib,"d3d11.lib")
 
-Win32Starter::Win32Starter() {
-    this->pThis = this;
-}
-
 bool Win32Starter::Init() {
+    this->pUISystem = this->FindModule<tks::UISystem>();
     // 关闭控制台
     FreeConsole();
-
-    this->pUISystem = this->FindModule<tks::UISystem>();
 
     // Make process DPI aware and obtain main monitor scale
     ImGui_ImplWin32_EnableDpiAwareness();
     float main_scale = ImGui_ImplWin32_GetDpiScaleForMonitor(::MonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY));
 
     // Create application window
-    this->wc = { sizeof(wc), CS_CLASSDC, this->EntryWndProc, 0L, 0L, GetModuleHandle(nullptr), nullptr, nullptr, nullptr, nullptr, L"TakeSenseExe", nullptr };
+    this->wc = { sizeof(wc), CS_CLASSDC, this->WndProc, 0L, 0L, GetModuleHandle(nullptr), nullptr, nullptr, nullptr, nullptr, L"TakeSenseExe", nullptr };
     RegisterClassExW(&wc);
     this->hwnd = ::CreateWindowW(wc.lpszClassName, L"TakeSense", WS_OVERLAPPEDWINDOW, 100, 100, (int)(1280 * main_scale), (int)(800 * main_scale), nullptr, nullptr, wc.hInstance, nullptr);
 
@@ -164,25 +159,22 @@ void Win32Starter::CreateRenderTarget() {
 void Win32Starter::CleanupRenderTarget() {
     if (this->mainRenderTargetView) { this->mainRenderTargetView->Release(); this->mainRenderTargetView = nullptr; }
 }
-LRESULT WINAPI Win32Starter::EntryWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-    return Win32Starter::pThis->WndProc(hWnd, msg, wParam, lParam);
-}
 LRESULT WINAPI Win32Starter::WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-    this->pUISystem->winMsgs.enqueue({ hWnd,msg,wParam,lParam });
+    ins->pUISystem->winMsgs.enqueue({ hWnd,msg,wParam,lParam });
 
-    if (this->pUISystem->WantCaptureMouse.load(std::memory_order_acquire) && tks::Win32::IsMouseMessage(msg))
+    if (ins->pUISystem->WantCaptureMouse.load(std::memory_order_acquire) && tks::Win32::IsMouseMessage(msg))
         return 0;
     if (tks::Win32::IsKeyboardMessage(msg)) {
-        if (this->pUISystem->WantTextInput.load(std::memory_order_acquire) || this->pInputSystem->IsKeyPressed(VK_MENU))
+        if (ins->pUISystem->WantTextInput.load(std::memory_order_acquire) ||
+            ins->pInputSystem->IsKeyPressed(VK_MENU))
             return 0; // 当alt按下时进行拦截
     }
-
     switch (msg) {
     case WM_SIZE:
         if (wParam == SIZE_MINIMIZED)
             return 0;
-        this->ResizeWidth = (UINT)LOWORD(lParam); // Queue resize
-        this->ResizeHeight = (UINT)HIWORD(lParam);
+        ins->ResizeWidth = (UINT)LOWORD(lParam); // Queue resize
+        ins->ResizeHeight = (UINT)HIWORD(lParam);
         return 0;
     case WM_SYSCOMMAND:
         if ((wParam & 0xfff0) == SC_KEYMENU) // Disable ALT application menu

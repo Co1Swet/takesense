@@ -1,12 +1,10 @@
 #include "AdTimeFix.hpp"
 
 bool AdTimeFix::Init() {
-    this->pThis = this;
-
     this->SubscribeSync("Hook/LoadLibraryExW/scenesystem.dll", [](tks::Message& msg) {
         auto slot = ins->CS2->scenesystem.FindIatSlot("tier0.dll", "Plat_FloatTime");
         ins->hkScenesystem_Plat_FloatTime = tks::Memory::IatHook(slot, (void*)+[](void)->double {
-            return pThis->OnGetTime();
+            return ins->OnGetTime();
             });
         if (!ins->pRawPlat_FloatTime) {
             ins->pRawPlat_FloatTime = ins->hkScenesystem_Plat_FloatTime.Original<Plat_FloatTime_t>();
@@ -17,7 +15,7 @@ bool AdTimeFix::Init() {
     this->SubscribeSync("Hook/LoadLibraryExW/panorama.dll", [](auto&&...) {
         auto slot = ins->CS2->panorama.FindIatSlot("tier0.dll", "Plat_FloatTime");
         ins->hkPanorama_Plat_FloatTime = tks::Memory::IatHook(slot, (void*)+[](void)->double {
-            return pThis->OnGetTime();
+            return ins->OnGetTime();
             });
         if (!ins->pRawPlat_FloatTime) {
             ins->pRawPlat_FloatTime = ins->hkPanorama_Plat_FloatTime.Original<Plat_FloatTime_t>();

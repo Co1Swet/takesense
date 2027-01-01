@@ -25,11 +25,8 @@ class Win32Starter final :public tks::Module<Win32Starter> {
     void CreateRenderTarget();
     void CleanupRenderTarget();
 
-    static LRESULT WINAPI EntryWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
-    LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
-    inline static Win32Starter* pThis = nullptr;
+    static LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 public:
-    Win32Starter();
     bool Init()override;
     bool Deinit()override;
 
